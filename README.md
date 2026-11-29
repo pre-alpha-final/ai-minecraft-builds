@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22. The next new build will be 23.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23.
 
 | Number | Command |
 | --- | --- |
@@ -50,6 +50,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 19 | `/function 19_ad2044` |
 | 20 | `/function 20_pink_plush_bird` |
 | 22 | `/function 22_theme_park_glacier_run_alpine_park` |
+| 23 | `/function 23_redstone_flying_ship` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -198,6 +199,16 @@ Plush sculpture from `glb/pink_plush_bird.glb`: rounded white fleece, a pink fac
 Import and activate **`packs/20_pink_plush_bird.mcpack` pack version 1.0.35**, close/reopen the world, then run `/function 20_pink_plush_bird` once. Stand at ground level in the Overworld, facing a cardinal direction with a horizontal view, at feet **Y -63 through -42**; Classic Flat Y -60 works. The front-center observation point is **32 blocks before the nearest block**. Reserve a clear **250 x 178 x 359-block** site, from `^-124 ^2 ^32` through `^125 ^360 ^209`. Back up first or use a disposable world.
 
 The loader uses **24 structures, 40 public commands and 235 callback commands**, with **four free ticking-area slots** required. Leave the saved origin/ground intact until cleanup. It waits for all areas, settles for 600 ticks and checks 72 placed block samples. See the [placement bounds, conversion details, projections, exact metrics and runtime validation](docs/pink_plush_bird/README.md). Rebuild and reimport after packaged source changes.
+
+## Redstone Flying Ship
+
+Import and activate **`packs/23_redstone_flying_ship.mcpack` version 1.0.43**, then close and reopen the world. Stand at ground level facing the desired cardinal flight direction with a horizontal view and run `/function 23_redstone_flying_ship`. In the Overworld, use feet Y -63 through 313, including Classic Flat Y -60. Leave the space from `^-1 ^0 ^0` through `^3 ^6 ^10` clear and keep that width and headroom open along the flight path.
+
+Climb the spruce steps on your left and hop onto the honey deck. Stand on the copper floor between the two copper guards at `^1 ^4 ^5`. Face forward from the front-left corner of that tile, look down past the left side of the front guard, and break the redstone block at `^2 ^3 ^7`. Stay between the guards during flight. The ship travels one way through clear, loaded chunks. Try it over flat ground in a disposable world first.
+
+The docked ship measures **3 wide × 6 deep × 4 high** and starts four blocks ahead. The standalone function places **31 blocks in 42 commands**, including the boarding stair and removable launch block. Rebuild and reimport the pack after changing its source.
+
+On Bedrock Dedicated Server 1.26.52.3 at Classic Flat feet Y -60, the ship stayed docked until launch and traveled 49 blocks in each cardinal direction with both assemblies and the stationary stairs intact. An armor stand on the guarded copper floor stayed aboard in all four runs. The standing-player check in the Bedrock client remains outstanding.
 
 ## Placement and compatibility details
 
