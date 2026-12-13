@@ -44,7 +44,7 @@ def verify_catalog(b):
     return len(b.blocks)
 
 
-def walking(b):
+def walking(b,start=(0,32,0)):
     # Flood all walkable half-block surfaces, including stairs, ship and towers.
     # Passable cells require two full clear cells above each tread. Fences and
     # rails cannot masquerade as full-cube floors in this walking model.
@@ -58,8 +58,7 @@ def walking(b):
         block=b.blocks[int(b.a[ix,iy,iz])]
         half=1 if block.name.endswith('_slab') and dict(block.states).get('minecraft:vertical_half')=='bottom' else 2
         surfaces.setdefault((int(ix)+g.X0,int(iz)+g.Z0),[]).append(2*(int(iy)+g.Y0)+half)
-    start=(0,32,0)
-    assert 0 in surfaces[0,32]
+    assert start[2] in surfaces[start[:2]]
     queue=deque([start]);seen={start}
     while queue:
         x,z,h=queue.popleft()

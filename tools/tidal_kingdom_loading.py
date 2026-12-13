@@ -100,13 +100,13 @@ def int_list_payload(a):
     return b'\x03'+struct.pack('<i',a.size)+a.tobytes()
 
 
-def structure_assets(b,check=False):
+def structure_assets(b,check=False,regions=None):
     nbt.BLOCK_VERSION=18_161_159
     output=ROOT/'src/structures/ai_minecraft_builds'
     output.mkdir(parents=True,exist_ok=True)
     assets=[]
     total=0
-    for name,x0,x1,z0,z1,phase in specs():
+    for name,x0,x1,z0,z1,phase in (specs() if regions is None else regions):
         data=b.a[x0-g.X0:x1-g.X0+1,:,z0-g.Z0:z1-g.Z0+1]
         height=int(np.nonzero(np.any(data>=0,axis=(0,2)))[0].max())+1
         data=data[:,:height,:]

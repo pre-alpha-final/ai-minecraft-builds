@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24.
 
 | Number | Command |
 | --- | --- |
@@ -51,6 +51,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 20 | `/function 20_pink_plush_bird` |
 | 22 | `/function 22_theme_park_glacier_run_alpine_park` |
 | 23 | `/function 23_redstone_flying_ship` |
+| 24 | `/function 24_theme_park_lantern_skies` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -209,6 +210,16 @@ Climb the spruce steps on your left and hop onto the honey deck. Stand on the co
 The docked ship measures **3 wide × 6 deep × 4 high** and starts four blocks ahead. The standalone function places **31 blocks in 42 commands**, including the boarding stair and removable launch block. Rebuild and reimport the pack after changing its source.
 
 On Bedrock Dedicated Server 1.26.52.3 at Classic Flat feet Y -60, the ship stayed docked until launch and traveled 49 blocks in each cardinal direction with both assemblies and the stationary stairs intact. An armor stand on the guarded copper floor stayed aboard in all four runs. The standing-player check in the Bedrock client remains outstanding.
+
+## Lantern Skies
+
+![Lantern Skies from the entrance, with the jade dragon circling the seven-storey pagoda between two coasters](docs/lantern_skies/overview.png)
+
+Walk through the lantern market to the lake, then climb the pagoda for a view of the dragon at eye level. The left path leads to a hedge maze, the Sun Wheel and Cloud Serpent. On the right, take a boat around the blue-ice orchard or ride Foxfire through the hills. The dragon, wheel, foxes and floating lanterns are static sculptures.
+
+Import and activate `packs/24_theme_park_lantern_skies.mcpack` **1.0.44**, then close and reopen the world. Back up first or use a disposable world. Stand at ground level at the front-center approach in the Overworld, face a cardinal direction, look horizontally and run `/function 24_theme_park_lantern_skies` once. Reserve **640 × 450 × 177 blocks**, from `^-319 ^-4 ^32` to `^320 ^172 ^481`. This matches Tidal Kingdom's plot, with the entrance 32 blocks ahead. Feet Y **-60 through 147** work, including Classic Flat.
+
+Keep **nine ticking-area slots** free. Leave the starting ground intact and wait for both stages to finish. The loader places **3,474,503 non-air blocks** in 80 structures with 46 public commands and 589 callback commands. Bring a plain minecart and start it away from the center of the park at either station. [Visitor map, ride coordinates and test results](docs/lantern_skies/README.md)
 
 ## Placement and compatibility details
 

@@ -1,0 +1,1640 @@
+{
+  "public": "24_theme_park_lantern_skies",
+  "non_air_blocks": 3474503,
+  "air_cells": 1124451,
+  "materials": {
+    "minecraft:stone": 1839849,
+    "minecraft:grass_block": 164250,
+    "minecraft:air": 1124451,
+    "minecraft:smooth_sandstone": 64108,
+    "minecraft:prismarine": 46358,
+    "minecraft:water": 92716,
+    "minecraft:deepslate_tiles": 71603,
+    "minecraft:smooth_quartz": 5892,
+    "minecraft:birch_planks": 24057,
+    "minecraft:spruce_planks": 27767,
+    "minecraft:sea_lantern": 13221,
+    "minecraft:red_concrete": 62952,
+    "minecraft:smooth_quartz_slab": 17,
+    "minecraft:gold_block": 31212,
+    "minecraft:dark_oak_planks": 58796,
+    "minecraft:andesite": 439754,
+    "minecraft:moss_block": 34826,
+    "minecraft:spruce_leaves": 70329,
+    "minecraft:cherry_leaves": 176678,
+    "minecraft:green_concrete": 1601,
+    "minecraft:pink_concrete": 2000,
+    "minecraft:magenta_concrete": 1595,
+    "minecraft:yellow_stained_glass": 4496,
+    "minecraft:oxidized_copper": 126169,
+    "minecraft:spruce_slab": 348,
+    "minecraft:dark_prismarine": 41376,
+    "minecraft:stone_bricks": 13439,
+    "minecraft:oak_leaves": 6128,
+    "minecraft:blue_ice": 7683,
+    "minecraft:prismarine_bricks": 1561,
+    "minecraft:orange_concrete": 36185,
+    "minecraft:black_concrete": 1437,
+    "minecraft:redstone_block": 3050,
+    "minecraft:rail": 26,
+    "minecraft:golden_rail": 3024
+  },
+  "source_bounds": [
+    [
+      -319,
+      -5,
+      32
+    ],
+    [
+      320,
+      171,
+      481
+    ]
+  ],
+  "placement_lift": 1,
+  "bounds": [
+    [
+      -319,
+      -4,
+      32
+    ],
+    [
+      320,
+      172,
+      481
+    ]
+  ],
+  "feet_y": [
+    -60,
+    147
+  ],
+  "destinations": [
+    [
+      "Pagoda 1",
+      0,
+      258,
+      0
+    ],
+    [
+      "Pagoda 2",
+      0,
+      258,
+      20
+    ],
+    [
+      "Pagoda 3",
+      0,
+      258,
+      40
+    ],
+    [
+      "Pagoda 4",
+      0,
+      258,
+      60
+    ],
+    [
+      "Pagoda 5",
+      0,
+      258,
+      80
+    ],
+    [
+      "Pagoda 6",
+      0,
+      258,
+      100
+    ],
+    [
+      "Pagoda 7",
+      0,
+      258,
+      120
+    ],
+    [
+      "Market -46 77",
+      -46,
+      81,
+      0
+    ],
+    [
+      "Market -46 133",
+      -46,
+      129,
+      0
+    ],
+    [
+      "Market -75 77",
+      -75,
+      81,
+      0
+    ],
+    [
+      "Market -75 133",
+      -75,
+      129,
+      0
+    ],
+    [
+      "Market -104 77",
+      -104,
+      81,
+      0
+    ],
+    [
+      "Market -104 133",
+      -104,
+      129,
+      0
+    ],
+    [
+      "Market 46 77",
+      46,
+      81,
+      0
+    ],
+    [
+      "Market 46 133",
+      46,
+      129,
+      0
+    ],
+    [
+      "Market 75 77",
+      75,
+      81,
+      0
+    ],
+    [
+      "Market 75 133",
+      75,
+      129,
+      0
+    ],
+    [
+      "Market 104 77",
+      104,
+      81,
+      0
+    ],
+    [
+      "Market 104 133",
+      104,
+      129,
+      0
+    ],
+    [
+      "Sun wheel",
+      202,
+      170,
+      0
+    ],
+    [
+      "Maze entrance",
+      126,
+      88,
+      0
+    ],
+    [
+      "Maze heart",
+      176,
+      83,
+      0
+    ],
+    [
+      "Maze exit",
+      186,
+      114,
+      0
+    ],
+    [
+      "Ice start",
+      -129,
+      105,
+      0
+    ],
+    [
+      "Bell shrine",
+      0,
+      438,
+      0
+    ],
+    [
+      "Station -1",
+      -186,
+      229,
+      6
+    ],
+    [
+      "Station 1",
+      186,
+      229,
+      6
+    ]
+  ],
+  "walkable_surfaces": 207865,
+  "rides": {
+    "Cloud Serpent": {
+      "rails": 1404,
+      "curves": 12,
+      "rail_y": [
+        7,
+        118
+      ],
+      "crossing_gaps": [
+        26,
+        13,
+        8
+      ],
+      "climbs_20": 5,
+      "drops_20": 6,
+      "largest_drop": 102
+    },
+    "Foxfire": {
+      "rails": 1646,
+      "curves": 14,
+      "rail_y": [
+        7,
+        98
+      ],
+      "crossing_gaps": [
+        22,
+        33,
+        63,
+        12,
+        11,
+        36
+      ],
+      "climbs_20": 5,
+      "drops_20": 5,
+      "largest_drop": 88
+    }
+  },
+  "assets": [
+    {
+      "file": "theme_park_lantern_skies_x1_z1.mcstructure",
+      "size": [
+        64,
+        15,
+        64
+      ],
+      "cells": 37071,
+      "bytes": 492343,
+      "stage_number": 1,
+      "sample": [
+        -316,
+        10,
+        42,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z1.mcstructure",
+      "size": [
+        64,
+        23,
+        64
+      ],
+      "cells": 39923,
+      "bytes": 754581,
+      "stage_number": 1,
+      "sample": [
+        -240,
+        11,
+        94,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z1.mcstructure",
+      "size": [
+        64,
+        23,
+        64
+      ],
+      "cells": 37841,
+      "bytes": 754581,
+      "stage_number": 1,
+      "sample": [
+        -188,
+        11,
+        95,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z1.mcstructure",
+      "size": [
+        64,
+        23,
+        64
+      ],
+      "cells": 50188,
+      "bytes": 755078,
+      "stage_number": 1,
+      "sample": [
+        -117,
+        17,
+        65,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z1.mcstructure",
+      "size": [
+        64,
+        34,
+        64
+      ],
+      "cells": 48118,
+      "bytes": 1115509,
+      "stage_number": 1,
+      "sample": [
+        -24,
+        29,
+        48,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z1.mcstructure",
+      "size": [
+        64,
+        34,
+        64
+      ],
+      "cells": 48120,
+      "bytes": 1115509,
+      "stage_number": 2,
+      "sample": [
+        24,
+        29,
+        48,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z1.mcstructure",
+      "size": [
+        64,
+        23,
+        64
+      ],
+      "cells": 50090,
+      "bytes": 754992,
+      "stage_number": 2,
+      "sample": [
+        72,
+        17,
+        75,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z1.mcstructure",
+      "size": [
+        64,
+        10,
+        64
+      ],
+      "cells": 36928,
+      "bytes": 328364,
+      "stage_number": 2,
+      "sample": [
+        129,
+        5,
+        36,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z1.mcstructure",
+      "size": [
+        64,
+        17,
+        64
+      ],
+      "cells": 36944,
+      "bytes": 557846,
+      "stage_number": 2,
+      "sample": [
+        256,
+        12,
+        95,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z1.mcstructure",
+      "size": [
+        64,
+        50,
+        64
+      ],
+      "cells": 56124,
+      "bytes": 1639246,
+      "stage_number": 2,
+      "sample": [
+        274,
+        45,
+        95,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z2.mcstructure",
+      "size": [
+        64,
+        22,
+        64
+      ],
+      "cells": 38114,
+      "bytes": 721867,
+      "stage_number": 1,
+      "sample": [
+        -304,
+        11,
+        155,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z2.mcstructure",
+      "size": [
+        64,
+        27,
+        64
+      ],
+      "cells": 46272,
+      "bytes": 885707,
+      "stage_number": 1,
+      "sample": [
+        -231,
+        22,
+        100,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z2.mcstructure",
+      "size": [
+        64,
+        23,
+        64
+      ],
+      "cells": 41481,
+      "bytes": 754698,
+      "stage_number": 1,
+      "sample": [
+        -190,
+        11,
+        101,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z2.mcstructure",
+      "size": [
+        64,
+        22,
+        64
+      ],
+      "cells": 46705,
+      "bytes": 722343,
+      "stage_number": 1,
+      "sample": [
+        -117,
+        17,
+        121,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z2.mcstructure",
+      "size": [
+        64,
+        102,
+        64
+      ],
+      "cells": 50277,
+      "bytes": 3343670,
+      "stage_number": 1,
+      "sample": [
+        -40,
+        97,
+        123,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z2.mcstructure",
+      "size": [
+        64,
+        26,
+        64
+      ],
+      "cells": 46848,
+      "bytes": 853243,
+      "stage_number": 2,
+      "sample": [
+        16,
+        21,
+        139,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z2.mcstructure",
+      "size": [
+        64,
+        22,
+        64
+      ],
+      "cells": 45297,
+      "bytes": 722316,
+      "stage_number": 2,
+      "sample": [
+        72,
+        17,
+        131,
+        "minecraft:oxidized_copper"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z2.mcstructure",
+      "size": [
+        64,
+        112,
+        64
+      ],
+      "cells": 43421,
+      "bytes": 3671221,
+      "stage_number": 2,
+      "sample": [
+        190,
+        107,
+        151,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z2.mcstructure",
+      "size": [
+        64,
+        113,
+        64
+      ],
+      "cells": 59124,
+      "bytes": 3703925,
+      "stage_number": 2,
+      "sample": [
+        195,
+        108,
+        151,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z2.mcstructure",
+      "size": [
+        64,
+        56,
+        64
+      ],
+      "cells": 116895,
+      "bytes": 1835910,
+      "stage_number": 2,
+      "sample": [
+        284,
+        51,
+        130,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z3.mcstructure",
+      "size": [
+        64,
+        53,
+        64
+      ],
+      "cells": 70235,
+      "bytes": 1737928,
+      "stage_number": 1,
+      "sample": [
+        -261,
+        48,
+        199,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z3.mcstructure",
+      "size": [
+        64,
+        53,
+        64
+      ],
+      "cells": 54267,
+      "bytes": 1738077,
+      "stage_number": 1,
+      "sample": [
+        -235,
+        48,
+        199,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z3.mcstructure",
+      "size": [
+        64,
+        38,
+        64
+      ],
+      "cells": 42404,
+      "bytes": 1247151,
+      "stage_number": 1,
+      "sample": [
+        -144,
+        28,
+        190,
+        "minecraft:redstone_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z3.mcstructure",
+      "size": [
+        64,
+        130,
+        64
+      ],
+      "cells": 58348,
+      "bytes": 4261631,
+      "stage_number": 1,
+      "sample": [
+        -81,
+        125,
+        221,
+        "minecraft:smooth_sandstone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z3.mcstructure",
+      "size": [
+        64,
+        130,
+        64
+      ],
+      "cells": 66449,
+      "bytes": 4261287,
+      "stage_number": 1,
+      "sample": [
+        -43,
+        125,
+        221,
+        "minecraft:smooth_sandstone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z3.mcstructure",
+      "size": [
+        64,
+        82,
+        64
+      ],
+      "cells": 47890,
+      "bytes": 2688306,
+      "stage_number": 2,
+      "sample": [
+        64,
+        77,
+        210,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z3.mcstructure",
+      "size": [
+        64,
+        87,
+        64
+      ],
+      "cells": 49003,
+      "bytes": 2852490,
+      "stage_number": 2,
+      "sample": [
+        70,
+        82,
+        217,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z3.mcstructure",
+      "size": [
+        64,
+        111,
+        64
+      ],
+      "cells": 43533,
+      "bytes": 3638887,
+      "stage_number": 2,
+      "sample": [
+        190,
+        106,
+        160,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z3.mcstructure",
+      "size": [
+        64,
+        112,
+        64
+      ],
+      "cells": 55976,
+      "bytes": 3671276,
+      "stage_number": 2,
+      "sample": [
+        195,
+        107,
+        160,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z3.mcstructure",
+      "size": [
+        64,
+        67,
+        64
+      ],
+      "cells": 70617,
+      "bytes": 2196736,
+      "stage_number": 2,
+      "sample": [
+        261,
+        48,
+        199,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z4.mcstructure",
+      "size": [
+        64,
+        82,
+        64
+      ],
+      "cells": 90724,
+      "bytes": 2688490,
+      "stage_number": 1,
+      "sample": [
+        -290,
+        59,
+        287,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z4.mcstructure",
+      "size": [
+        64,
+        40,
+        64
+      ],
+      "cells": 44916,
+      "bytes": 1312151,
+      "stage_number": 1,
+      "sample": [
+        -255,
+        27,
+        285,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z4.mcstructure",
+      "size": [
+        64,
+        29,
+        64
+      ],
+      "cells": 41955,
+      "bytes": 951703,
+      "stage_number": 1,
+      "sample": [
+        -191,
+        24,
+        231,
+        "minecraft:deepslate_tiles"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z4.mcstructure",
+      "size": [
+        64,
+        133,
+        64
+      ],
+      "cells": 67751,
+      "bytes": 4359307,
+      "stage_number": 1,
+      "sample": [
+        -69,
+        128,
+        234,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z4.mcstructure",
+      "size": [
+        64,
+        177,
+        64
+      ],
+      "cells": 94597,
+      "bytes": 5801214,
+      "stage_number": 1,
+      "sample": [
+        0,
+        172,
+        266,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z4.mcstructure",
+      "size": [
+        64,
+        171,
+        64
+      ],
+      "cells": 79087,
+      "bytes": 5604722,
+      "stage_number": 2,
+      "sample": [
+        1,
+        166,
+        265,
+        "minecraft:sea_lantern"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z4.mcstructure",
+      "size": [
+        64,
+        116,
+        64
+      ],
+      "cells": 57239,
+      "bytes": 3802315,
+      "stage_number": 2,
+      "sample": [
+        80,
+        111,
+        285,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z4.mcstructure",
+      "size": [
+        64,
+        29,
+        64
+      ],
+      "cells": 45254,
+      "bytes": 951944,
+      "stage_number": 2,
+      "sample": [
+        158,
+        24,
+        244,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z4.mcstructure",
+      "size": [
+        64,
+        62,
+        64
+      ],
+      "cells": 44273,
+      "bytes": 2033166,
+      "stage_number": 2,
+      "sample": [
+        238,
+        52,
+        284,
+        "minecraft:redstone_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z4.mcstructure",
+      "size": [
+        64,
+        41,
+        64
+      ],
+      "cells": 47425,
+      "bytes": 1344596,
+      "stage_number": 2,
+      "sample": [
+        278,
+        14,
+        253,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z5.mcstructure",
+      "size": [
+        64,
+        155,
+        64
+      ],
+      "cells": 115900,
+      "bytes": 5080440,
+      "stage_number": 1,
+      "sample": [
+        -257,
+        150,
+        345,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z5.mcstructure",
+      "size": [
+        64,
+        155,
+        64
+      ],
+      "cells": 64843,
+      "bytes": 5080706,
+      "stage_number": 1,
+      "sample": [
+        -217,
+        150,
+        348,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z5.mcstructure",
+      "size": [
+        64,
+        143,
+        64
+      ],
+      "cells": 43707,
+      "bytes": 4687510,
+      "stage_number": 1,
+      "sample": [
+        -161,
+        138,
+        333,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z5.mcstructure",
+      "size": [
+        64,
+        113,
+        64
+      ],
+      "cells": 59781,
+      "bytes": 3704614,
+      "stage_number": 1,
+      "sample": [
+        -105,
+        108,
+        334,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z5.mcstructure",
+      "size": [
+        64,
+        115,
+        64
+      ],
+      "cells": 66494,
+      "bytes": 3769714,
+      "stage_number": 1,
+      "sample": [
+        -1,
+        110,
+        351,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z5.mcstructure",
+      "size": [
+        64,
+        139,
+        64
+      ],
+      "cells": 63440,
+      "bytes": 4556146,
+      "stage_number": 2,
+      "sample": [
+        48,
+        134,
+        329,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z5.mcstructure",
+      "size": [
+        64,
+        133,
+        64
+      ],
+      "cells": 54767,
+      "bytes": 4359736,
+      "stage_number": 2,
+      "sample": [
+        69,
+        128,
+        307,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z5.mcstructure",
+      "size": [
+        64,
+        120,
+        64
+      ],
+      "cells": 85857,
+      "bytes": 3933973,
+      "stage_number": 2,
+      "sample": [
+        186,
+        115,
+        322,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z5.mcstructure",
+      "size": [
+        64,
+        142,
+        64
+      ],
+      "cells": 60326,
+      "bytes": 4654712,
+      "stage_number": 2,
+      "sample": [
+        210,
+        137,
+        320,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z5.mcstructure",
+      "size": [
+        64,
+        117,
+        64
+      ],
+      "cells": 183846,
+      "bytes": 3835315,
+      "stage_number": 2,
+      "sample": [
+        271,
+        112,
+        347,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z6.mcstructure",
+      "size": [
+        64,
+        122,
+        64
+      ],
+      "cells": 123878,
+      "bytes": 3999037,
+      "stage_number": 1,
+      "sample": [
+        -284,
+        117,
+        405,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z6.mcstructure",
+      "size": [
+        64,
+        91,
+        64
+      ],
+      "cells": 100474,
+      "bytes": 2983279,
+      "stage_number": 1,
+      "sample": [
+        -255,
+        66,
+        356,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z6.mcstructure",
+      "size": [
+        64,
+        151,
+        64
+      ],
+      "cells": 54363,
+      "bytes": 4949565,
+      "stage_number": 1,
+      "sample": [
+        -160,
+        146,
+        390,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z6.mcstructure",
+      "size": [
+        64,
+        96,
+        64
+      ],
+      "cells": 49003,
+      "bytes": 3147275,
+      "stage_number": 1,
+      "sample": [
+        -101,
+        91,
+        399,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z6.mcstructure",
+      "size": [
+        64,
+        114,
+        64
+      ],
+      "cells": 44675,
+      "bytes": 3737026,
+      "stage_number": 1,
+      "sample": [
+        -1,
+        109,
+        352,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z6.mcstructure",
+      "size": [
+        64,
+        112,
+        64
+      ],
+      "cells": 43690,
+      "bytes": 3671226,
+      "stage_number": 2,
+      "sample": [
+        16,
+        107,
+        352,
+        "minecraft:oxidized_copper"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z6.mcstructure",
+      "size": [
+        64,
+        150,
+        64
+      ],
+      "cells": 51160,
+      "bytes": 4916980,
+      "stage_number": 2,
+      "sample": [
+        122,
+        145,
+        379,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z6.mcstructure",
+      "size": [
+        64,
+        141,
+        64
+      ],
+      "cells": 70143,
+      "bytes": 4622072,
+      "stage_number": 2,
+      "sample": [
+        129,
+        136,
+        386,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z6.mcstructure",
+      "size": [
+        64,
+        127,
+        64
+      ],
+      "cells": 154884,
+      "bytes": 4163231,
+      "stage_number": 2,
+      "sample": [
+        236,
+        117,
+        370,
+        "minecraft:redstone_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z6.mcstructure",
+      "size": [
+        64,
+        132,
+        64
+      ],
+      "cells": 113805,
+      "bytes": 4326643,
+      "stage_number": 2,
+      "sample": [
+        267,
+        127,
+        413,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z7.mcstructure",
+      "size": [
+        64,
+        129,
+        64
+      ],
+      "cells": 41666,
+      "bytes": 4228400,
+      "stage_number": 1,
+      "sample": [
+        -277,
+        124,
+        432,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z7.mcstructure",
+      "size": [
+        64,
+        111,
+        64
+      ],
+      "cells": 52170,
+      "bytes": 3638542,
+      "stage_number": 1,
+      "sample": [
+        -212,
+        106,
+        425,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z7.mcstructure",
+      "size": [
+        64,
+        144,
+        64
+      ],
+      "cells": 59595,
+      "bytes": 4720351,
+      "stage_number": 1,
+      "sample": [
+        -169,
+        139,
+        437,
+        "minecraft:orange_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z7.mcstructure",
+      "size": [
+        64,
+        81,
+        64
+      ],
+      "cells": 78639,
+      "bytes": 2655575,
+      "stage_number": 1,
+      "sample": [
+        -74,
+        60,
+        441,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z7.mcstructure",
+      "size": [
+        64,
+        91,
+        64
+      ],
+      "cells": 102012,
+      "bytes": 2983112,
+      "stage_number": 1,
+      "sample": [
+        -42,
+        68,
+        445,
+        "minecraft:dark_oak_planks"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z7.mcstructure",
+      "size": [
+        64,
+        91,
+        64
+      ],
+      "cells": 119701,
+      "bytes": 2983112,
+      "stage_number": 2,
+      "sample": [
+        44,
+        84,
+        436,
+        "minecraft:moss_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z7.mcstructure",
+      "size": [
+        64,
+        75,
+        64
+      ],
+      "cells": 70519,
+      "bytes": 2459178,
+      "stage_number": 2,
+      "sample": [
+        118,
+        65,
+        439,
+        "minecraft:redstone_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z7.mcstructure",
+      "size": [
+        64,
+        145,
+        64
+      ],
+      "cells": 56109,
+      "bytes": 4752830,
+      "stage_number": 2,
+      "sample": [
+        152,
+        140,
+        422,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z7.mcstructure",
+      "size": [
+        64,
+        132,
+        64
+      ],
+      "cells": 179271,
+      "bytes": 4326732,
+      "stage_number": 2,
+      "sample": [
+        255,
+        127,
+        442,
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z7.mcstructure",
+      "size": [
+        64,
+        133,
+        64
+      ],
+      "cells": 74992,
+      "bytes": 4359421,
+      "stage_number": 2,
+      "sample": [
+        257,
+        128,
+        442,
+        "minecraft:red_concrete"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x1_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 1,
+      "sample": [
+        -319,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x2_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 1,
+      "sample": [
+        -255,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x3_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 1,
+      "sample": [
+        -191,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x4_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 1,
+      "sample": [
+        -127,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x5_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 1,
+      "sample": [
+        -63,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x6_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 2,
+      "sample": [
+        1,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x7_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 2,
+      "sample": [
+        65,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x8_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 2,
+      "sample": [
+        129,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x9_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 2,
+      "sample": [
+        193,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    },
+    {
+      "file": "theme_park_lantern_skies_x10_z8.mcstructure",
+      "size": [
+        64,
+        9,
+        2
+      ],
+      "cells": 1152,
+      "bytes": 9584,
+      "stage_number": 2,
+      "sample": [
+        257,
+        -1,
+        480,
+        "minecraft:stone"
+      ]
+    }
+  ],
+  "commands": {
+    "24_theme_park_lantern_skies": 46,
+    "_theme_park_lantern_skies_tickingarea_loaded": 4,
+    "_theme_park_lantern_skies_remove_tickingarea": 585
+  }
+}

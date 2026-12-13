@@ -1,0 +1,244 @@
+{
+  "engine": "1.26.70.3",
+  "pack_version": [
+    1,
+    0,
+    44
+  ],
+  "pack_sha256": "f0a34d3896dbfbcad58585ed116f5eb33fd6702d12af570c3094a43f8c0fa91c",
+  "functions": {
+    "24_theme_park_lantern_skies.mcfunction": "89d2e1d042c75f1d8c21e3494083a415210a9cd0f663f609381bcb5e8f642b9b",
+    "_theme_park_lantern_skies_remove_tickingarea.mcfunction": "da79846c57138239089ab5d1146e3dde086b49ff18c4902c3953b1276aba2c0e",
+    "_theme_park_lantern_skies_tickingarea_loaded.mcfunction": "5cec31318ae4ff747c0ed67a8bbbe78b5468183d2fd6aa637c6e5a59e4a8eebf"
+  },
+  "harness": "Separate entry replaces player type with armor stand. Unchanged production timers, callbacks and assets. Each stage checks one block per region. Additional rail audits test type and direction in route order. Four separate disposable server instances, one per heading. Stale revision and area recovery seeded on yaw 0.",
+  "expected_rails": [
+    1646,
+    1404
+  ],
+  "installations": [
+    {
+      "yaw": 0,
+      "feet_y": -60,
+      "samples": [
+        40,
+        40
+      ],
+      "rail_matches": [
+        1646,
+        1404
+      ],
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true
+    },
+    {
+      "yaw": 90,
+      "feet_y": -60,
+      "samples": [
+        40,
+        40
+      ],
+      "rail_matches": [
+        1646,
+        1404
+      ],
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true
+    },
+    {
+      "yaw": 180,
+      "feet_y": -60,
+      "samples": [
+        40,
+        40
+      ],
+      "rail_matches": [
+        1646,
+        1404
+      ],
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true
+    },
+    {
+      "yaw": -90,
+      "feet_y": -60,
+      "samples": [
+        40,
+        40
+      ],
+      "rail_matches": [
+        1646,
+        1404
+      ],
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true
+    }
+  ],
+  "stale_recovery": true,
+  "aborts": "Called watchdog dispatcher early after partial readiness, also with absent and wrong-generation marker.",
+  "interactive_riding": false,
+  "empty_cart_laps": {
+    "yaw": 0,
+    "feet_y": -60,
+    "fixture": "Separate test with preloaded rail regions from the final assets. A temporary bumper started each cart and the station rail was restored after launch. Checks within six blocks of each corner and the station.",
+    "coordinate_order": "left, up, forward relative to feet",
+    "checkpoints": {
+      "Cloud Serpent": [
+        [
+          238,
+          7,
+          231
+        ],
+        [
+          238,
+          118,
+          370
+        ],
+        [
+          118,
+          16,
+          370
+        ],
+        [
+          118,
+          66,
+          453
+        ],
+        [
+          288,
+          26,
+          453
+        ],
+        [
+          288,
+          51,
+          296
+        ],
+        [
+          189,
+          15,
+          296
+        ],
+        [
+          189,
+          78,
+          404
+        ],
+        [
+          80,
+          41,
+          404
+        ],
+        [
+          80,
+          14,
+          187
+        ],
+        [
+          144,
+          39,
+          187
+        ],
+        [
+          144,
+          7,
+          231
+        ],
+        [
+          186,
+          7,
+          231
+        ]
+      ],
+      "Foxfire": [
+        [
+          -262,
+          7,
+          231
+        ],
+        [
+          -262,
+          60,
+          321
+        ],
+        [
+          -167,
+          13,
+          321
+        ],
+        [
+          -167,
+          98,
+          455
+        ],
+        [
+          -293,
+          10,
+          455
+        ],
+        [
+          -293,
+          39,
+          388
+        ],
+        [
+          -72,
+          23,
+          388
+        ],
+        [
+          -72,
+          58,
+          296
+        ],
+        [
+          -215,
+          14,
+          296
+        ],
+        [
+          -215,
+          51,
+          435
+        ],
+        [
+          -112,
+          12,
+          435
+        ],
+        [
+          -112,
+          22,
+          190
+        ],
+        [
+          -144,
+          29,
+          190
+        ],
+        [
+          -144,
+          7,
+          231
+        ],
+        [
+          -186,
+          7,
+          231
+        ]
+      ]
+    }
+  }
+}
