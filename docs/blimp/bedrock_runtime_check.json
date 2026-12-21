@@ -1,0 +1,187 @@
+{
+  "engine": "1.26.70.3",
+  "version": [
+    1,
+    0,
+    47
+  ],
+  "production_sha256": {
+    "functions/26_steampunk_blimp.mcfunction": "58422bc759dc5e30ef91bd60459400f1cd9685d6e151a28ddbe709a96dd5da7a",
+    "manifest.json": "13cf23d43f4f6950fd34d21364c0874e229688d28aa162aa473d9e9ee940d431",
+    "scripts/blimp.js": "7a476557042c89bb9ed2c1b1d386908da3b714ba7bda7d16e9a08e5c0bbbb389",
+    "scripts/blimp_parts.js": "a200420b58c24578e94667aaf522b6516040b5a23c6ad4ac3e8ea223d8f3bf6b"
+  },
+  "harness": "Disposable Classic Flat, feet Y -60. Test-only ticking areas, separate armor stands for executor and passenger. Appended blimp_audit.js simulates first, duplicate and held interactions, a transient location miss and a three-tick rider update delay on the south flight. No client input or live player tested.",
+  "flights": "Blocked fin, manual launch, park after 3 blocks, resume for 47 more. Each inspection checks every moving block, pistons, sockets, raised stairs, side guards, backrest and passenger position.",
+  "results": [
+    [
+      0,
+      1,
+      0,
+      {
+        "x": 8193.5,
+        "y": -55,
+        "z": 8212.5
+      }
+    ],
+    [
+      -1,
+      0,
+      0,
+      {
+        "x": 8428.5,
+        "y": -55,
+        "z": 8193.5
+      }
+    ],
+    [
+      0,
+      -1,
+      0,
+      {
+        "x": 8703.5,
+        "y": -55,
+        "z": 8172.5
+      }
+    ],
+    [
+      1,
+      0,
+      0,
+      {
+        "x": 8980.5,
+        "y": -55,
+        "z": 8191.5
+      }
+    ],
+    [
+      0,
+      1,
+      0,
+      {
+        "x": 8193.5,
+        "y": -55,
+        "z": 8212.5
+      }
+    ],
+    [
+      -1,
+      0,
+      0,
+      {
+        "x": 8428.5,
+        "y": -55,
+        "z": 8193.5
+      }
+    ],
+    [
+      0,
+      -1,
+      0,
+      {
+        "x": 8703.5,
+        "y": -55,
+        "z": 8172.5
+      }
+    ],
+    [
+      1,
+      0,
+      0,
+      {
+        "x": 8980.5,
+        "y": -55,
+        "z": 8191.5
+      }
+    ],
+    [
+      0,
+      1,
+      3,
+      {
+        "x": 8193.5,
+        "y": -55,
+        "z": 8214.75
+      }
+    ],
+    [
+      -1,
+      0,
+      3,
+      {
+        "x": 8425.75,
+        "y": -55,
+        "z": 8193.5
+      }
+    ],
+    [
+      0,
+      -1,
+      3,
+      {
+        "x": 8703.5,
+        "y": -55,
+        "z": 8169.75
+      }
+    ],
+    [
+      1,
+      0,
+      3,
+      {
+        "x": 8982.75,
+        "y": -55,
+        "z": 8191.5
+      }
+    ],
+    [
+      0,
+      1,
+      50,
+      {
+        "x": 8193.5,
+        "y": -55,
+        "z": 8261.75
+      }
+    ],
+    [
+      -1,
+      0,
+      50,
+      {
+        "x": 8378.75,
+        "y": -55,
+        "z": 8193.5
+      }
+    ],
+    [
+      0,
+      -1,
+      50,
+      {
+        "x": 8703.5,
+        "y": -55,
+        "z": 8122.75
+      }
+    ],
+    [
+      1,
+      0,
+      50,
+      {
+        "x": 9029.75,
+        "y": -55,
+        "z": 8191.5
+      }
+    ]
+  ],
+  "columns": [
+    "forward x",
+    "forward z",
+    "blocks traveled",
+    "passenger position"
+  ],
+  "fault": "A deliberately unpowered engine during push inhibited the pull, including on retry.",
+  "reload_phase": "gap",
+  "recovery": "Restarted server before the pull finished. Required a fresh press. Tested missing trim and a passenger leaving mid-step after repair."
+}

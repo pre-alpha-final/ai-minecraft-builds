@@ -8,5 +8,10 @@
     "entry": "scripts/phoenix.js",
     "files": ["scripts/phoenix.js", "scripts/phoenix_cues.js"],
     "functions": []
+  },
+  "ai_minecraft_builds:blimp": {
+    "entry": "scripts/blimp.js",
+    "files": ["scripts/blimp.js", "scripts/blimp_parts.js"],
+    "functions": []
   }
 }

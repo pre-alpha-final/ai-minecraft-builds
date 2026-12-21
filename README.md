@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26.
 
 | Number | Command |
 | --- | --- |
@@ -53,6 +53,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 23 | `/function 23_redstone_flying_ship` |
 | 24 | `/function 24_theme_park_lantern_skies` |
 | 25 | `/function 25_phoenix_awakening` |
+| 26 | `/function 26_steampunk_blimp` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -232,6 +233,23 @@ Import and activate **`packs/25_phoenix_awakening.mcpack` version 1.0.45**, clos
 
 Wait for the ready message and climb the front steps. Press the **button on gold** for one 15-second show or flip the **lever on emerald** for repeats. Turn it off to finish the current show. The eight launchers come stocked for 64 performances. [Viewing tips, refill locations and Bedrock test details](docs/phoenix/README.md)
 
+## Steampunk Blimp
+
+![Voxel preview of the blimp with cream panels, copper ribs and a suspended gondola](docs/blimp/overview.png)
+
+Import and activate **`packs/26_steampunk_blimp.mcpack` version 1.0.47**, then close and reopen the world. Enable cheats and keep the pack active. Use a disposable world or back up first. The function overwrites blocks. If upgrading from 1.0.46, build a fresh blimp on a clear site. Existing ships lack the new guard assembly.
+
+1. Stand on level ground in the Overworld, behind the tail, with feet Y **-60 through 291**. Face the flight direction and look horizontally. Clear `^-9 ^0 ^5` through `^10 ^28 ^41` and keep that full width and height clear along the route.
+2. Run `/function 26_steampunk_blimp` once. The tail starts six blocks ahead. The blimp measures **18 wide × 34 long × 27 high**. Its keel is only one block above your starting feet level.
+3. Walk 11 blocks forward and one left to the spruce steps. Climb to `^1 ^6 ^18`, walk over the two-block backrest and drop onto the copper floor at `^1 ^4 ^20`. Both sides have wooden guards.
+4. Look down at the **front copper guard** and use it once with an empty hand for continuous flight. Release the control and stay in the cockpit. Use it again to park after the current step, then again to resume. The stair stays behind. The ship travels straight, one block per 24 game ticks under normal conditions.
+
+The controller checks for obstructions before each step. After an interruption, clear the indicated obstruction, let the chunks load and use the helm again. After each pull, the ship waits up to 10 ticks for a delayed rider position before parking. No new step starts without the pilot aboard. A split or damaged ship stays locked until its blocks and pistons match the saved phase. Avoid breaking power blocks or adding trim during flight. Removing power can trigger a pull.
+
+The standalone function places **1,699 moving blocks and 29 stair blocks** in **1,548 commands**. The script pulses 73 pairs of pistons and checks each section. The gaps between the panels allow the sections to move separately. The preview uses approximate lighting and omits the stair.
+
+[Bedrock server tests](docs/blimp/bedrock_runtime_check.json) verified 50 blocks of flight in each cardinal direction at Classic Flat feet Y -60 using test-only loaded areas and an armor stand as the rider. The test included a 47-block run on one activation, simulated helm events and delayed rider position updates. Live player boarding, control input and ride feel still need a client check. [Generator](tools/generate_blimp.py) · [Server test](tools/validate_blimp_bedrock.py)
+
 ## Placement and compatibility details
 
 - The pack requires Bedrock 1.21.50 or newer. Its structure loaders use delayed scheduling, introduced in the [1.21.50 release](https://feedback.minecraft.net/hc/en-us/articles/32344904160397-Minecraft-Bedrock-Edition-1-21-50-The-Garden-Awakens).
@@ -251,8 +269,8 @@ build_ai_minecraft_pack.bat
 
 The script uses Windows PowerShell to create:
 
-- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility and Phoenix Awakening each include their own scripts and Script API module. Other individual packs remain data-only.
-- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports both controllers.
+- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility, Phoenix Awakening and Steampunk Blimp each include their own scripts and Script API module. Other individual packs remain data-only.
+- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports all three controllers.
 
 Individual packs have distinct, stable pack identities so they can be imported separately. Their versions and minimum Minecraft version come from `src/manifest.json`. Function commands remain the same as in the catalog above.
 
