@@ -1,0 +1,104 @@
+{
+  "engine": "Bedrock Dedicated Server 1.26.70.3 for Windows",
+  "pack_version": [
+    1,
+    0,
+    48
+  ],
+  "pack": "27_inferno_crossing.mcpack",
+  "harness": "tools/validate_inferno_bedrock.py",
+  "installation": {
+    "world": "Disposable Overworld using Classic Flat level.dat",
+    "change": "A separate test entry replaces the two player type checks with armor_stand. Both callbacks and all nine structures retain their packaged bytes.",
+    "stale_recovery": "Seeded old revision, active phase and all three stale named areas before the first installation.",
+    "stage_count": 1,
+    "structure_count": 9,
+    "expected_samples": 26,
+    "headings": [
+      {
+        "yaw": 0,
+        "x": 4096,
+        "z": 4096,
+        "feet_y": -60,
+        "samples": 26,
+        "busy_reentry": true,
+        "driver_moved_and_turned": true,
+        "areas_removed": true,
+        "marker_removed_with_origin_loaded": true,
+        "inactive": true
+      },
+      {
+        "yaw": 90,
+        "x": 4611,
+        "z": 4099,
+        "feet_y": -60,
+        "samples": 26,
+        "busy_reentry": true,
+        "driver_moved_and_turned": true,
+        "areas_removed": true,
+        "marker_removed_with_origin_loaded": true,
+        "inactive": true
+      },
+      {
+        "yaw": 180,
+        "x": 5126,
+        "z": 4102,
+        "feet_y": -60,
+        "samples": 26,
+        "busy_reentry": true,
+        "driver_moved_and_turned": true,
+        "areas_removed": true,
+        "marker_removed_with_origin_loaded": true,
+        "inactive": true
+      },
+      {
+        "yaw": -90,
+        "x": 5641,
+        "z": 4105,
+        "feet_y": -60,
+        "samples": 26,
+        "busy_reentry": true,
+        "driver_moved_and_turned": true,
+        "areas_removed": true,
+        "marker_removed_with_origin_loaded": true,
+        "inactive": true
+      }
+    ]
+  },
+  "operation": {
+    "world_reopened": true,
+    "pack_moved_out_of_world": true,
+    "entry_not_found_confirmed": true,
+    "tick_distance": 4,
+    "temporary_areas": "Four test-only rectangles held the four machines loaded without players. No areas remained at shutdown.",
+    "input": "The console pressed and released the existing stone buttons via button_pressed_bit. The redstone circuit alone ran the bridges.",
+    "cycles_per_heading": 2,
+    "banks": "Near deploy, far retract, then far deploy, near retract. Extra requests on both buttons during each direction of travel caused no reversal.",
+    "deck_check": "Each testforblocks compared a complete 40 x 2 lane against a copper or air fixture. Both decks were still complete and the sampled gates open with green off during the warning.",
+    "complete_lane_comparisons": 80,
+    "gate_and_green_lamp_samples": 168,
+    "interlock": "Disconnected one different end repeater per heading for a third cycle. Each deck completed, but all sampled gates stayed shut with green off. Replacing the four repeaters released the gates. Retraction and reset passed.",
+    "failed_checks": 0
+  },
+  "development_probe": "Read-only block telemetry on a development copy sampled all four piston rows at two-tick intervals. Ten steps of four tiles per row. With the memory resetting at tick 74933, the gates closed at 75107 and the first tiles withdrew at 75153. Timing varies with server performance.",
+  "limitations": [
+    "No live player or manual walk from midspan.",
+    "Client simulation distance, audible chimes and button interaction remain unverified.",
+    "The gate interlock reads end signals. It cannot detect individual obstructions or players."
+  ],
+  "sha256": {
+    "functions/_inferno_crossing_remove_tickingarea.mcfunction": "8fb0e8ab85de964e64c3ca99189d447c25aaf8a7c33af2fd4ec5106dd4ace585",
+    "functions/_inferno_crossing_tickingarea_loaded.mcfunction": "126da765c9902c9afbc63a07d3658dd945443f8ece5bd458f4fb2f194cd829c8",
+    "functions/27_inferno_crossing.mcfunction": "e731bf984f03a8b61e8381b807c663e17846e0ad8bbf7bfd6db46faf81d2f9ea",
+    "manifest.json": "dca56fffb429c485085ef48fa73fc1550b7b062e555241e941fdf1e31d95adb9",
+    "structures/ai_minecraft_builds/inferno_crossing_x1_z1.mcstructure": "3a13c0c2c4dd699882730fd2dd41980adaca566eb081ce4078c1da25997e1b8a",
+    "structures/ai_minecraft_builds/inferno_crossing_x1_z2.mcstructure": "af3f2bb28cc8d556422486b080e1d18570efcb7a7ee0abc3f9d4054031bed042",
+    "structures/ai_minecraft_builds/inferno_crossing_x1_z3.mcstructure": "4e0aa7bda01535483540417704951f265f2bca77bbdc24519e10b95c0de69bc1",
+    "structures/ai_minecraft_builds/inferno_crossing_x2_z1.mcstructure": "b78e2dda18479cbc2ac8a81d07580e96bb768361a5d6a571d810b4627be3c027",
+    "structures/ai_minecraft_builds/inferno_crossing_x2_z2.mcstructure": "66b87b4c8f15221a4fb6f22124849afcd4707fc38eed684444881421631b3dfb",
+    "structures/ai_minecraft_builds/inferno_crossing_x2_z3.mcstructure": "cf04ebd39b4bb3bf25eabc24487e952ae2ee9789e5cff47df61e9d6f70d8be7a",
+    "structures/ai_minecraft_builds/inferno_crossing_x3_z1.mcstructure": "5e7f5812512753a0b3fff97d7b630a162d0bded8814c35500dd567ad8b0e7ff0",
+    "structures/ai_minecraft_builds/inferno_crossing_x3_z2.mcstructure": "5b11092824d5de710f044fc3b6a5fd3b14261be7383b0203c4a58a1de648c797",
+    "structures/ai_minecraft_builds/inferno_crossing_x3_z3.mcstructure": "df23903a7b2dd8693704b97cbc240ecb050156015aa1c4c3e8c145efb8322c20"
+  }
+}

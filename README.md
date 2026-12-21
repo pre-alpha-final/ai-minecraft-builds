@@ -54,6 +54,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 24 | `/function 24_theme_park_lantern_skies` |
 | 25 | `/function 25_phoenix_awakening` |
 | 26 | `/function 26_steampunk_blimp` |
+| 27 | `/function 27_inferno_crossing` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -249,6 +250,22 @@ The controller checks for obstructions before each step. After an interruption, 
 The standalone function places **1,699 moving blocks and 29 stair blocks** in **1,548 commands**. The script pulses 73 pairs of pistons and checks each section. The gaps between the panels allow the sections to move separately. The preview uses approximate lighting and omits the stair.
 
 [Bedrock server tests](docs/blimp/bedrock_runtime_check.json) verified 50 blocks of flight in each cardinal direction at Classic Flat feet Y -60 using test-only loaded areas and an armor stand as the rider. The test included a 47-block run on one activation, simulated helm events and delayed rider position updates. Live player boarding, control input and ride feel still need a client check. [Generator](tools/generate_blimp.py) · [Server test](tools/validate_blimp_bedrock.py)
+
+## Inferno Crossing
+
+![Voxel preview of the twin gatehouses and lava canyon](docs/inferno_crossing/overview.png)
+
+Two **40 × 2** copper decks extend in opposite directions over an open lava canyon. Each of the 160 sticky pistons slides one tile out from under a side wall. A pair of ordinary pistons moves a redstone block between two positions to remember the last request from either bank.
+
+1. Back up or use a disposable Overworld. Import and activate **`packs/27_inferno_crossing.mcpack` version 1.0.48** with cheats enabled, then close and reopen the world.
+2. Stand on level ground at the front center, face a cardinal direction and look horizontally. Reserve **128 wide × 128 deep × 72 high**, from `^-64 ^-1 ^6` through `^63 ^70 ^133`. The installation replaces the entire box, including air. Feet Y must be between -63 and 249. Classic Flat at -60 works.
+3. Leave three ticking-area slots free and run `/function 27_inferno_crossing` once. Wait for the ready message before climbing the stairs. The installer uses 42 public commands and 103 callback commands to place and check nine structures with 285,874 non-air blocks. It releases its temporary areas. You can deactivate this pack and reopen the world.
+4. Press **emerald** to deploy. Wait for green above both portals. Amber means wait. The gates respond to the four end signals, which cannot verify individual tiles. Keep the whole crossing within simulation distance and leave the fence gates under redstone control. Allow a few seconds after motion stops for the controls to reset.
+5. Press **red** on either bank to retract. Green goes dark and a wave of warning lights and note blocks starts. Leave immediately. The gates stay open briefly, then close before the floor withdraws. **There is no occupancy check or safety floor. Anyone left on a bridge can fall into lava and lose items.**
+
+The installed mechanism uses only vanilla blocks. The [deck cutaway](docs/inferno_crossing/cutaway.png) illustrates six of the ten stages with the walls and roofs removed. [Bedrock server checks](docs/inferno_crossing/bedrock_runtime_check.json) cover all four orientations and two cycles with the pack removed. The headless tests used simulated button presses and temporary loaded areas. Real-player movement, audio and client chunk loading still need an in-game check.
+
+[Generator](tools/generate_inferno.py) · [Server test](tools/validate_inferno_bedrock.py) · [Redstone layout](tools/inferno_circuit.py) · [Placement metrics](docs/inferno_crossing/metrics.json)
 
 ## Placement and compatibility details
 

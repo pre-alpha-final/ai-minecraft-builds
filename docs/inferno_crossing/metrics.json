@@ -1,0 +1,470 @@
+{
+  "bounds": [
+    [
+      -64,
+      -1,
+      6
+    ],
+    [
+      63,
+      70,
+      133
+    ]
+  ],
+  "dimensions": [
+    128,
+    72,
+    128
+  ],
+  "deck_length": 40,
+  "relative_y": [
+    -1,
+    70
+  ],
+  "feet_y": [
+    -63,
+    249
+  ],
+  "non_air_blocks": 285874,
+  "materials": {
+    "minecraft:air": 893774,
+    "minecraft:blackstone": 182138,
+    "minecraft:deepslate_tiles": 37270,
+    "minecraft:emerald_block": 15,
+    "minecraft:glass": 2758,
+    "minecraft:gold_block": 262,
+    "minecraft:iron_block": 864,
+    "minecraft:lava": 12550,
+    "minecraft:lightning_rod": 48,
+    "minecraft:lime_stained_glass": 16,
+    "minecraft:noteblock": 8,
+    "minecraft:ochre_froglight": 974,
+    "minecraft:orange_stained_glass": 1339,
+    "minecraft:piston": 2,
+    "minecraft:polished_blackstone": 9862,
+    "minecraft:polished_blackstone_brick_stairs": 474,
+    "minecraft:polished_blackstone_bricks": 22055,
+    "minecraft:red_concrete": 15,
+    "minecraft:red_nether_brick": 3248,
+    "minecraft:redstone_block": 1,
+    "minecraft:redstone_lamp": 60,
+    "minecraft:redstone_torch": 27,
+    "minecraft:redstone_wire": 750,
+    "minecraft:shroomlight": 946,
+    "minecraft:sticky_piston": 160,
+    "minecraft:stone": 4,
+    "minecraft:stone_button": 4,
+    "minecraft:unpowered_comparator": 8,
+    "minecraft:unpowered_repeater": 538,
+    "minecraft:warped_fence_gate": 8,
+    "minecraft:waxed_cut_copper": 9470
+  },
+  "sticky_pistons": 160,
+  "structures": [
+    {
+      "name": "inferno_crossing_x1_z1",
+      "low": [
+        -64,
+        -1,
+        6
+      ],
+      "high": [
+        -33,
+        70,
+        37
+      ],
+      "size": [
+        32,
+        72,
+        32
+      ],
+      "written_cells": 73728,
+      "samples": [
+        {
+          "position": [
+            -41,
+            12,
+            34
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            -40,
+            64,
+            36
+          ],
+          "block": "minecraft:waxed_cut_copper"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x1_z2",
+      "low": [
+        -64,
+        -1,
+        38
+      ],
+      "high": [
+        -33,
+        70,
+        101
+      ],
+      "size": [
+        32,
+        72,
+        64
+      ],
+      "written_cells": 147456,
+      "samples": [
+        {
+          "position": [
+            -46,
+            39,
+            41
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            -39,
+            69,
+            41
+          ],
+          "block": "minecraft:lightning_rod"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x1_z3",
+      "low": [
+        -64,
+        -1,
+        102
+      ],
+      "high": [
+        -33,
+        70,
+        133
+      ],
+      "size": [
+        32,
+        72,
+        32
+      ],
+      "written_cells": 73728,
+      "samples": [
+        {
+          "position": [
+            -41,
+            12,
+            118
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            -40,
+            64,
+            103
+          ],
+          "block": "minecraft:waxed_cut_copper"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x2_z1",
+      "low": [
+        -32,
+        -1,
+        6
+      ],
+      "high": [
+        31,
+        70,
+        37
+      ],
+      "size": [
+        64,
+        72,
+        32
+      ],
+      "written_cells": 147456,
+      "samples": [
+        {
+          "position": [
+            -31,
+            69,
+            33
+          ],
+          "block": "minecraft:lightning_rod"
+        },
+        {
+          "position": [
+            -1,
+            10,
+            26
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x2_z2",
+      "low": [
+        -32,
+        -1,
+        38
+      ],
+      "high": [
+        31,
+        70,
+        101
+      ],
+      "size": [
+        64,
+        72,
+        64
+      ],
+      "written_cells": 294912,
+      "samples": [
+        {
+          "position": [
+            -31,
+            69,
+            49
+          ],
+          "block": "minecraft:lightning_rod"
+        },
+        {
+          "position": [
+            -16,
+            17,
+            50
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            -16,
+            17,
+            89
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            -11,
+            17,
+            50
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            -11,
+            17,
+            89
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            -1,
+            16,
+            41
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            11,
+            17,
+            50
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            11,
+            17,
+            89
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            16,
+            17,
+            50
+          ],
+          "block": "minecraft:sticky_piston"
+        },
+        {
+          "position": [
+            16,
+            17,
+            89
+          ],
+          "block": "minecraft:sticky_piston"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x2_z3",
+      "low": [
+        -32,
+        -1,
+        102
+      ],
+      "high": [
+        31,
+        70,
+        133
+      ],
+      "size": [
+        64,
+        72,
+        32
+      ],
+      "written_cells": 147456,
+      "samples": [
+        {
+          "position": [
+            -31,
+            69,
+            106
+          ],
+          "block": "minecraft:lightning_rod"
+        },
+        {
+          "position": [
+            -1,
+            10,
+            112
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x3_z1",
+      "low": [
+        32,
+        -1,
+        6
+      ],
+      "high": [
+        63,
+        70,
+        37
+      ],
+      "size": [
+        32,
+        72,
+        32
+      ],
+      "written_cells": 73728,
+      "samples": [
+        {
+          "position": [
+            32,
+            65,
+            32
+          ],
+          "block": "minecraft:deepslate_tiles"
+        },
+        {
+          "position": [
+            40,
+            9,
+            23
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x3_z2",
+      "low": [
+        32,
+        -1,
+        38
+      ],
+      "high": [
+        63,
+        70,
+        101
+      ],
+      "size": [
+        32,
+        72,
+        64
+      ],
+      "written_cells": 147456,
+      "samples": [
+        {
+          "position": [
+            39,
+            69,
+            41
+          ],
+          "block": "minecraft:lightning_rod"
+        },
+        {
+          "position": [
+            45,
+            1,
+            101
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    },
+    {
+      "name": "inferno_crossing_x3_z3",
+      "low": [
+        32,
+        -1,
+        102
+      ],
+      "high": [
+        63,
+        70,
+        133
+      ],
+      "size": [
+        32,
+        72,
+        32
+      ],
+      "written_cells": 73728,
+      "samples": [
+        {
+          "position": [
+            32,
+            65,
+            105
+          ],
+          "block": "minecraft:deepslate_tiles"
+        },
+        {
+          "position": [
+            40,
+            9,
+            110
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    }
+  ],
+  "public_commands": 42,
+  "callback_commands": 103,
+  "placement_samples": 26,
+  "ticking_area_slots": 3,
+  "plot_area_max_chunks": 54,
+  "settle_ticks": 240,
+  "preload_timeout_ticks": 1800,
+  "best_cuboid_count": 16921
+}
