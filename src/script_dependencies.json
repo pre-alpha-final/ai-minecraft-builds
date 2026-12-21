@@ -3,5 +3,10 @@
     "entry": "scripts/clear_area.js",
     "files": ["scripts/clear_area.js", "scripts/clear_area_input.js", "scripts/clear_area_loader.js"],
     "functions": ["_clear_area/_validate"]
+  },
+  "ai_minecraft_builds:phoenix": {
+    "entry": "scripts/phoenix.js",
+    "files": ["scripts/phoenix.js", "scripts/phoenix_cues.js"],
+    "functions": []
   }
 }

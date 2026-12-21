@@ -1,0 +1,496 @@
+{
+  "bounds": [
+    [
+      -96,
+      -1,
+      8
+    ],
+    [
+      95,
+      138,
+      151
+    ]
+  ],
+  "dimensions": [
+    192,
+    140,
+    144
+  ],
+  "wingspan": 160,
+  "relative_y": [
+    -1,
+    138
+  ],
+  "feet_y": [
+    -63,
+    181
+  ],
+  "non_air_blocks": 415552,
+  "materials": {
+    "minecraft:air": 22,
+    "minecraft:blackstone": 88947,
+    "minecraft:chiseled_polished_blackstone": 16,
+    "minecraft:dispenser": 8,
+    "minecraft:emerald_block": 1,
+    "minecraft:glass": 1656,
+    "minecraft:glowstone": 2291,
+    "minecraft:gold_block": 6911,
+    "minecraft:lava": 1656,
+    "minecraft:lever": 1,
+    "minecraft:magma": 1897,
+    "minecraft:nether_brick": 4037,
+    "minecraft:obsidian": 6392,
+    "minecraft:orange_concrete": 28661,
+    "minecraft:polished_blackstone": 27763,
+    "minecraft:polished_blackstone_bricks": 187410,
+    "minecraft:red_concrete": 23414,
+    "minecraft:red_nether_brick": 19831,
+    "minecraft:redstone_lamp": 1561,
+    "minecraft:shroomlight": 432,
+    "minecraft:sticky_piston": 22,
+    "minecraft:stone_button": 1,
+    "minecraft:yellow_concrete": 12644
+  },
+  "lamps": 1561,
+  "sockets": 1591,
+  "launchers": 8,
+  "structures": [
+    {
+      "name": "phoenix_awakening_x1_z1",
+      "low": [
+        -96,
+        -1,
+        8
+      ],
+      "high": [
+        -33,
+        23,
+        71
+      ],
+      "size": [
+        64,
+        25,
+        64
+      ],
+      "written_cells": 14936,
+      "samples": [
+        {
+          "position": [
+            -88,
+            8,
+            59
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            -35,
+            23,
+            68
+          ],
+          "block": "minecraft:shroomlight"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x1_z2",
+      "low": [
+        -96,
+        -1,
+        72
+      ],
+      "high": [
+        -33,
+        36,
+        87
+      ],
+      "size": [
+        64,
+        38,
+        16
+      ],
+      "written_cells": 11808,
+      "samples": [
+        {
+          "position": [
+            -60,
+            23,
+            82
+          ],
+          "block": "minecraft:polished_blackstone_bricks"
+        },
+        {
+          "position": [
+            -60,
+            36,
+            78
+          ],
+          "block": "minecraft:gold_block"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x1_z3",
+      "low": [
+        -96,
+        -1,
+        88
+      ],
+      "high": [
+        -33,
+        113,
+        151
+      ],
+      "size": [
+        64,
+        115,
+        64
+      ],
+      "written_cells": 90346,
+      "samples": [
+        {
+          "position": [
+            -54,
+            97,
+            113
+          ],
+          "block": "minecraft:yellow_concrete"
+        },
+        {
+          "position": [
+            -33,
+            113,
+            134
+          ],
+          "block": "minecraft:glowstone"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x2_z1",
+      "low": [
+        -32,
+        -1,
+        8
+      ],
+      "high": [
+        31,
+        18,
+        71
+      ],
+      "size": [
+        64,
+        20,
+        64
+      ],
+      "written_cells": 21502,
+      "samples": [
+        {
+          "position": [
+            -28,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            -24,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            -20,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            -16,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            -11,
+            18,
+            55
+          ],
+          "block": "minecraft:shroomlight"
+        },
+        {
+          "position": [
+            -2,
+            9,
+            26
+          ],
+          "block": "minecraft:lever"
+        },
+        {
+          "position": [
+            0,
+            0,
+            8
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "position": [
+            2,
+            9,
+            26
+          ],
+          "block": "minecraft:stone_button"
+        },
+        {
+          "position": [
+            15,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            19,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            23,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        },
+        {
+          "position": [
+            27,
+            12,
+            67
+          ],
+          "block": "minecraft:dispenser"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x2_z2",
+      "low": [
+        -32,
+        -1,
+        72
+      ],
+      "high": [
+        31,
+        30,
+        87
+      ],
+      "size": [
+        64,
+        32,
+        16
+      ],
+      "written_cells": 12680,
+      "samples": [
+        {
+          "position": [
+            -30,
+            30,
+            79
+          ],
+          "block": "minecraft:gold_block"
+        },
+        {
+          "position": [
+            0,
+            0,
+            72
+          ],
+          "block": "minecraft:polished_blackstone_bricks"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x2_z3",
+      "low": [
+        -32,
+        -1,
+        88
+      ],
+      "high": [
+        31,
+        138,
+        151
+      ],
+      "size": [
+        64,
+        140,
+        64
+      ],
+      "written_cells": 148740,
+      "samples": [
+        {
+          "position": [
+            -1,
+            69,
+            114
+          ],
+          "block": "minecraft:obsidian"
+        },
+        {
+          "position": [
+            0,
+            58,
+            107
+          ],
+          "block": "minecraft:glowstone"
+        },
+        {
+          "position": [
+            0,
+            138,
+            134
+          ],
+          "block": "minecraft:glowstone"
+        },
+        {
+          "position": [
+            4,
+            82,
+            104
+          ],
+          "block": "minecraft:redstone_lamp"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x3_z1",
+      "low": [
+        32,
+        -1,
+        8
+      ],
+      "high": [
+        95,
+        23,
+        71
+      ],
+      "size": [
+        64,
+        25,
+        64
+      ],
+      "written_cells": 14398,
+      "samples": [
+        {
+          "position": [
+            34,
+            23,
+            68
+          ],
+          "block": "minecraft:shroomlight"
+        },
+        {
+          "position": [
+            86,
+            8,
+            39
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x3_z2",
+      "low": [
+        32,
+        -1,
+        72
+      ],
+      "high": [
+        95,
+        36,
+        87
+      ],
+      "size": [
+        64,
+        38,
+        16
+      ],
+      "written_cells": 11734,
+      "samples": [
+        {
+          "position": [
+            49,
+            36,
+            78
+          ],
+          "block": "minecraft:gold_block"
+        },
+        {
+          "position": [
+            59,
+            8,
+            77
+          ],
+          "block": "minecraft:red_nether_brick"
+        }
+      ]
+    },
+    {
+      "name": "phoenix_awakening_x3_z3",
+      "low": [
+        32,
+        -1,
+        88
+      ],
+      "high": [
+        95,
+        113,
+        151
+      ],
+      "size": [
+        64,
+        115,
+        64
+      ],
+      "written_cells": 89430,
+      "samples": [
+        {
+          "position": [
+            32,
+            113,
+            134
+          ],
+          "block": "minecraft:glowstone"
+        },
+        {
+          "position": [
+            52,
+            19,
+            98
+          ],
+          "block": "minecraft:polished_blackstone_bricks"
+        }
+      ]
+    }
+  ],
+  "public_commands": 43,
+  "callback_commands": 111,
+  "placement_samples": 30,
+  "ticking_area_slots": 3,
+  "plot_area_max_chunks": 78,
+  "settle_ticks": 80,
+  "preload_timeout_ticks": 1800,
+  "best_cuboid_count": 27002
+}

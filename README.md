@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25.
 
 | Number | Command |
 | --- | --- |
@@ -52,6 +52,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 22 | `/function 22_theme_park_glacier_run_alpine_park` |
 | 23 | `/function 23_redstone_flying_ship` |
 | 24 | `/function 24_theme_park_lantern_skies` |
+| 25 | `/function 25_phoenix_awakening` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -221,6 +222,16 @@ Import and activate `packs/24_theme_park_lantern_skies.mcpack` **1.0.44**, then 
 
 Keep **nine ticking-area slots** free. Leave the starting ground intact and wait for both stages to finish. The loader places **3,474,503 non-air blocks** in 80 structures with 46 public commands and 589 callback commands. Bring a plain minecart and start it away from the center of the park at either station. [Visitor map, ride coordinates and test results](docs/lantern_skies/README.md)
 
+## Phoenix Awakening
+
+![Voxel preview from the controls with the wing lights on](docs/phoenix/terrace.png)
+
+From the terrace, watch light run up the temple stairs and across a **160-block wingspan**. The phoenix's eye lights up, 22 sticky pistons open the breastplate and eight dispensers fire in pairs. A Bedrock script times the redstone power. The bird itself stays still. The image is a voxel preview with simulated lighting.
+
+Import and activate **`packs/25_phoenix_awakening.mcpack` version 1.0.45**, close and reopen the world, then run `/function 25_phoenix_awakening` once. Back up first or use a disposable world. Stand at ground level in the Overworld, face a cardinal direction and look horizontally. Reserve **192 wide × 144 deep × 140 high** from `^-96 ^-1 ^8` through `^95 ^138 ^151`. Feet Y **-63 through 181** work, including Classic Flat. Leave the starting ground intact and keep three ticking-area slots free during installation and two for playback.
+
+Wait for the ready message and climb the front steps. Press the **button on gold** for one 15-second show or flip the **lever on emerald** for repeats. Turn it off to finish the current show. The eight launchers come stocked for 64 performances. [Viewing tips, refill locations and Bedrock test details](docs/phoenix/README.md)
+
 ## Placement and compatibility details
 
 - The pack requires Bedrock 1.21.50 or newer. Its structure loaders use delayed scheduling, introduced in the [1.21.50 release](https://feedback.minecraft.net/hc/en-us/articles/32344904160397-Minecraft-Bedrock-Edition-1-21-50-The-Garden-Awakens).
@@ -240,8 +251,8 @@ build_ai_minecraft_pack.bat
 
 The script uses Windows PowerShell to create:
 
-- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility also includes its three script files and Script API module; other individual packs remain data-only.
-- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging.
+- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility and Phoenix Awakening each include their own scripts and Script API module. Other individual packs remain data-only.
+- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports both controllers.
 
 Individual packs have distinct, stable pack identities so they can be imported separately. Their versions and minimum Minecraft version come from `src/manifest.json`. Function commands remain the same as in the catalog above.
 

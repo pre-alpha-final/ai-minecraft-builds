@@ -393,6 +393,14 @@ def read_name(data: bytes, offset: int) -> tuple[str, int]:
 def read_payload(data: bytes, offset: int, kind: int) -> tuple[object, int]:
     if kind == 1:
         return struct.unpack_from("<b", data, offset)[0], offset + 1
+    if kind == 2:
+        return struct.unpack_from("<h", data, offset)[0], offset + 2
+    if kind == 7:
+        length = struct.unpack_from("<i", data, offset)[0]
+        offset += 4
+        if not 0 <= length <= len(data) - offset:
+            raise ValueError("invalid byte array length")
+        return data[offset:offset + length], offset + length
     if kind == 3:
         return struct.unpack_from("<i", data, offset)[0], offset + 4
     if kind == 8:

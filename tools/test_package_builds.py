@@ -231,6 +231,27 @@ class PackageBuildsTests(unittest.TestCase):
             self.assertIn("scripts/unused.js", archive.namelist())
             self.assertNotIn("script_dependencies.json", archive.namelist())
 
+    def test_separate_entries_share_one_debug_module(self):
+        manifest = self.add_script_utility()
+        scripts = self.root / "src/scripts"
+        (scripts / "show.js").write_text("export const show = true;\n", encoding="utf-8")
+        (scripts / "main.js").write_text('import "./show.js";\nimport "./test.js";\n', encoding="utf-8")
+        manifest["modules"][1]["entry"] = "scripts/main.js"
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        path = self.root / "src/script_dependencies.json"
+        events = json.loads(path.read_bytes())
+        events["fixture:show"] = {"entry": "scripts/show.js", "files": ["scripts/show.js"], "functions": []}
+        path.write_text(json.dumps(events), encoding="utf-8")
+        show = self.functions / "3_show.mcfunction"
+        show.write_text("scriptevent fixture:show start\n", encoding="utf-8")
+        self.run_packager()
+        for name, entry in (("3_show", "show"), ("0_clear_sides_forward_up", "test")):
+            self.assertEqual(self.pack_manifest(name)["modules"][1]["entry"], f"scripts/{entry}.js")
+        with zipfile.ZipFile(self.root / "packs/3_show.mcpack") as archive:
+            self.assertEqual(set(archive.namelist()), {"manifest.json", "functions/3_show.mcfunction", "scripts/show.js"})
+        show.write_text("scriptevent fixture:show start\nscriptevent fixture:clear read_sign\n", encoding="utf-8")
+        self.run_packager("conflicting script entries")
+
     def test_script_dependency_errors_preserve_previous_archives(self):
         self.add_script_utility()
         self.run_packager()

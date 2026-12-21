@@ -1,0 +1,965 @@
+{
+  "engine": "1.26.70.3",
+  "pack_version": [
+    1,
+    0,
+    45
+  ],
+  "production_sha256": {
+    "functions/_phoenix_awakening_remove_tickingarea.mcfunction": "ff9af7b18588f86ca6eba60d8550c2fde7fc8194bb0f8002c342f63ffd865e59",
+    "functions/_phoenix_awakening_tickingarea_loaded.mcfunction": "f36d628e9416b643602b135f789373e56caaced75fc91fe3c6c3edc998fb0e4d",
+    "functions/25_phoenix_awakening.mcfunction": "ce9db7d7ad8f600264292f62c93d98d5c22b867ed8c636f60083e46a1e6838da",
+    "manifest.json": "d68bafe6c2ef8d7858621e21800b7f5d959d1bdc4e42a4d38605b8b4bce41c7c",
+    "scripts/phoenix.js": "aa51e4c6f41e528fe7ec9949f2d238bda0148bc696c8332ae7b5b7d17aad0df1",
+    "scripts/phoenix_cues.js": "a4ddfdf8a2bc87b735b4b6470e69025145e3c5315d56dfadebe8e57c75e53550",
+    "structures/ai_minecraft_builds/phoenix_awakening_x1_z1.mcstructure": "25f869f54768a1f3bc2c40f97e0edae994addb2296ca0592eccdeef94c3f0604",
+    "structures/ai_minecraft_builds/phoenix_awakening_x1_z2.mcstructure": "be2531bc157479140493379e90d59ba92b8d86e2f3fbe040622618467f3b1e36",
+    "structures/ai_minecraft_builds/phoenix_awakening_x1_z3.mcstructure": "618f4a81466dcad1878f8fa7637e848f62911291b48c53d43fce043c1addfdec",
+    "structures/ai_minecraft_builds/phoenix_awakening_x2_z1.mcstructure": "3d32039f9fe2cdd9fc2e417ae1fc20c702b84108b8aedee346417f160caacdc4",
+    "structures/ai_minecraft_builds/phoenix_awakening_x2_z2.mcstructure": "3cc73abca36c098eb3102d1d4a27bf24e1750568241df2eed04d1eb570d9e862",
+    "structures/ai_minecraft_builds/phoenix_awakening_x2_z3.mcstructure": "029342f13dc5663d03f908deb2df9c3e4520448f1952b98ba8e6da0b28d49e2c",
+    "structures/ai_minecraft_builds/phoenix_awakening_x3_z1.mcstructure": "e7dc075733d7e1a4077a16bd82f279c9f41e104b0d8171751b371ee5ddb3c3b3",
+    "structures/ai_minecraft_builds/phoenix_awakening_x3_z2.mcstructure": "76437bbbce4798174b898ea0d5d2a2f508936a8795d20e7187a11d0f10fce0e8",
+    "structures/ai_minecraft_builds/phoenix_awakening_x3_z3.mcstructure": "653f0beafd3512c295725777ecdbd91a9f4b6d45be1d78a43a3ec64b534f5d05"
+  },
+  "harness": "Disposable Classic Flat, tick distance 4, server view 12. Duplicate public entry accepts an armor stand. Production callbacks, timing and assets. Appended test instrumentation toggles block states, counts rocket spawns, checks stocks, lamps and closed shutter cells. Only the test origin stays loaded externally during playback. Interactive controls, colors and framing require a client.",
+  "stale_recovery": true,
+  "aborts": "Early watchdog with insufficient slots, missing marker and wrong generation.",
+  "installations": [
+    {
+      "yaw": 0,
+      "feet_y": -60,
+      "samples": 30,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "run": "once",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "once",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "once",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            55,
+            39,
+            62,
+            44,
+            55,
+            52,
+            55,
+            44
+          ]
+        },
+        {
+          "run": "loop",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "loop",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "loop",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "loop",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "loop",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            52,
+            58,
+            65,
+            73,
+            55,
+            52,
+            55,
+            73
+          ]
+        },
+        {
+          "run": "second",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "second",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "second",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62,
+            62
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "second",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "shots": 16,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "second",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "shots": 16,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            58,
+            46,
+            55,
+            65,
+            49,
+            46,
+            52,
+            49
+          ]
+        },
+        {
+          "run": "empty",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "empty",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "empty",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "empty",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "empty",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": []
+        },
+        {
+          "run": "refill",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "refill",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "refill",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "refill",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "refill",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            73,
+            52,
+            65,
+            49,
+            55,
+            44,
+            49,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "yaw": 90,
+      "feet_y": -60,
+      "samples": 30,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "run": "once",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "once",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "once",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            55,
+            46,
+            55,
+            55,
+            49,
+            52,
+            52,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "yaw": 180,
+      "feet_y": -60,
+      "samples": 30,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "run": "once",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "once",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "once",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            44,
+            46,
+            43,
+            52,
+            41,
+            49,
+            52,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "yaw": -90,
+      "feet_y": -60,
+      "samples": 30,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "run": "once",
+          "frame": 10,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0
+        },
+        {
+          "run": "once",
+          "frame": 75,
+          "shutters": 22,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 0,
+          "eye": 0,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 165,
+          "shutters": 0,
+          "stock": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "shots": 0,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52
+        },
+        {
+          "run": "once",
+          "frame": 208,
+          "shutters": 0,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 96,
+          "outer": 24,
+          "eye": 9,
+          "heart": 52,
+          "lit": 1400
+        },
+        {
+          "run": "once",
+          "frame": 295,
+          "shutters": 22,
+          "stock": [
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63,
+            63
+          ],
+          "shots": 8,
+          "inner": 0,
+          "outer": 0,
+          "eye": 0,
+          "heart": 0,
+          "lit": 0,
+          "rocketTops": [
+            69,
+            52,
+            39,
+            49,
+            52,
+            39,
+            55,
+            69
+          ]
+        }
+      ]
+    }
+  ]
+}

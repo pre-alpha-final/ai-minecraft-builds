@@ -27,7 +27,7 @@ function Get-BuildUuid([string]$Namespace, [string]$Number) {
     return ([guid]::ParseExact($hex, 'N')).ToString()
 }
 
-function Get-BuildFiles([string]$EntryPoint) {
+function Get-BuildFiles([string]$EntryPoint, [object]$BuildManifest) {
     $files = @{'manifest.json' = $manifestPath}
     $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $pending = [System.Collections.Generic.Stack[string]]::new()
@@ -74,10 +74,14 @@ function Get-BuildFiles([string]$EntryPoint) {
                 $property = $scriptDependencies.PSObject.Properties[$eventId]
                 if (-not $property) { throw "Unknown script event dependency in '$functionId': $eventId" }
                 $dependency = $property.Value
-                $scriptModules = @($manifest.modules | Where-Object {
-                    $_.type -eq 'script' -and $_.entry -ceq $dependency.entry
-                })
+                # The debug entry imports every script. Individual packs launch
+                # only the entry declared for their own script events.
+                $scriptModules = @($BuildManifest.modules | Where-Object { $_.type -eq 'script' })
                 if ($scriptModules.Count -ne 1) { throw "Script event '$eventId' needs one manifest module for '$($dependency.entry)'." }
+                if ($files.ContainsKey($scriptModules[0].entry) -and $scriptModules[0].entry -cne $dependency.entry) {
+                    throw "Build '$EntryPoint' references conflicting script entries."
+                }
+                $scriptModules[0].entry = $dependency.entry
                 foreach ($scriptFile in @($dependency.files)) {
                     if ($scriptFile -cnotmatch '^scripts/(?:[a-z0-9_]+/)*[a-z0-9_]+\.js$') {
                         throw "Invalid script dependency path: $scriptFile"
@@ -170,6 +174,11 @@ try {
         }
     }
 
+    foreach ($module in @($manifest.modules | Where-Object { $_.type -eq 'script' })) {
+        if (-not (Test-Path -LiteralPath (Join-Path $sourcePath $module.entry) -PathType Leaf)) {
+            throw "Debug pack references missing script '$($module.entry)'."
+        }
+    }
     $scriptDependencies = [pscustomobject]@{}
     $dependencyPath = Join-Path $sourcePath 'script_dependencies.json'
     if (Test-Path -LiteralPath $dependencyPath -PathType Leaf) {
@@ -194,8 +203,8 @@ try {
         # Keep the already-shipped utility's pack identity when renaming 21 to 0.
         $identityNumber = if ($number -eq '0') { '21' } else { $number }
         if (-not $identityNumbers.Add($identityNumber)) { throw "Duplicate permanent build identity: $identityNumber" }
-        $files = Get-BuildFiles $publicFunction.BaseName
         $buildManifest = ConvertFrom-Json $manifestJson
+        $files = Get-BuildFiles $publicFunction.BaseName $buildManifest
         $buildManifest.modules = @($buildManifest.modules | Where-Object {
             $_.type -ne 'script' -or $files.ContainsKey($_.entry)
         })
