@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26. Inferno Crossing uses 27 and The Mountain King uses 28.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26. Inferno Crossing uses 27 and The Mountain King uses 28. Fantasy Sky Galleon uses 29.
 
 | Number | Command |
 | --- | --- |
@@ -56,6 +56,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 26 | `/function 26_steampunk_blimp` |
 | 27 | `/function 27_inferno_crossing` |
 | 28 | `/function 28_mountain_king` |
+| 29 | `/function 29_fantasy_sky_galleon` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -295,6 +296,24 @@ The installer uses 48 public commands and 295 callback commands to place 6,409,0
 
 Run `python tools/generate_mountain_king.py --check` to validate the assets and compare their bytes, or omit `--check` to regenerate. Run `python tools/mountain_preview.py` to render both views with NumPy, SciPy and Pillow. Rebuild and reimport after changing packaged source. After packaging, `python tools/mountain_audio.py` compares the packed notes with the score.
 
+## Fantasy Sky Galleon
+
+![Red and gold sky galleon with an open bow and bare honey pilot station](docs/galleon/overview.png)
+
+The wooden bow slopes forward three blocks from the keel and tapers to a single block under the piston. The honey extends one block beyond the hull for an open view forward and down.
+
+**Use a disposable Creative world or back up first.** Flight permanently erases a tunnel **27 blocks wide and 40 high** up to five blocks beyond the nose, including other builds. The first cut runs from `^-13 ^2 ^33` through `^13 ^41 ^37`. The unguarded pilot can slip off.
+
+1. Import and activate `packs/29_fantasy_sky_galleon.mcpack` version **1.0.59**, enable cheats and reopen the world. Spawn a fresh ship in a clear spot. Older ships have a different hull and will fail the preflight check.
+2. Stand on level ground in the Overworld with feet Y **-60 through 278**, face a cardinal direction and look horizontally. Reserve `^-13 ^2 ^-32` through `^13 ^41 ^32` for placement.
+3. Run `/function 29_fantasy_sky_galleon` once. The **25 wide x 65 long x 38 high** ship centers directly overhead. Its keel starts three blocks above your feet.
+4. Fly around the side to the bow. Land in the center of the single honey block at `^0 ^14 ^27`, 27 blocks forward and 14 up from the start. Turn off Creative flight so your feet rest on the honey.
+5. Look down and **use the honey with an empty hand**. Release the button and look around. Use the honey again to park after the current step or resume. If terrain stays unloaded, increase simulation distance and try again.
+
+The standalone function places **4,982 blocks in 1,423 commands**. A regular piston pushes the honey one block. The script waits for retraction, resets the piston behind the honey and moves the decorative shell. Only block physics carries the rider. The script checks for the pilot before each push and waits for another press after a world reload.
+
+The [generator](tools/generate_galleon.py) checks clearance and all four headings. The [server test](tools/validate_galleon_bedrock.py) simulates pilot presence with chunks held loaded. The [results](docs/galleon/bedrock_runtime_check.json) cover the drive and ship. The server test does not measure rider grip, camera smoothness or natural chunk loading.
+
 ## Placement and compatibility details
 
 - The pack requires Bedrock 1.21.50 or newer. Its structure loaders use delayed scheduling, introduced in the [1.21.50 release](https://feedback.minecraft.net/hc/en-us/articles/32344904160397-Minecraft-Bedrock-Edition-1-21-50-The-Garden-Awakens).
@@ -314,8 +333,8 @@ build_ai_minecraft_pack.bat
 
 The script uses Windows PowerShell to create:
 
-- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility, Phoenix Awakening and Steampunk Blimp each include their own scripts and Script API module. Other individual packs remain data-only.
-- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports all three controllers.
+- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility, Phoenix Awakening, Steampunk Blimp and Fantasy Sky Galleon each include their own scripts and Script API module. Other individual packs remain data-only.
+- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports all four controllers.
 
 Individual packs have distinct, stable pack identities so they can be imported separately. Their versions and minimum Minecraft version come from `src/manifest.json`. Function commands remain the same as in the catalog above.
 

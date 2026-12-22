@@ -62,7 +62,7 @@ class Server:
             log.writelines(self.lines)
 
 
-def install(args):
+def install(args, name=NAME, controller="blimp"):
     runtime = Path(tempfile.mkdtemp(prefix="blimp-bedrock-"))
     print("Disposable server:", runtime, flush=True)
     source = args.server.resolve()
@@ -76,20 +76,20 @@ def install(args):
     world.mkdir(parents=True)
     shutil.copyfile(args.flat_world/"level.dat", world/"level.dat")
     pack = world/"behavior_packs/blimp"
-    with zipfile.ZipFile(ROOT/f"packs/{NAME}.mcpack") as archive:
+    with zipfile.ZipFile(ROOT/f"packs/{name}.mcpack") as archive:
         archive.extractall(pack)
         header = json.loads(archive.read("manifest.json").decode("utf-8-sig"))["header"]
         hashes = {p: hashlib.sha256(archive.read(p)).hexdigest() for p in archive.namelist()}
     (world/"world_behavior_packs.json").write_text(json.dumps([dict(pack_id=header["uuid"], version=header["version"])]))
     (world/"world_resource_packs.json").write_text("[]")
-    for name in ("allowlist", "permissions"):
-        (runtime/f"{name}.json").write_text("[]")
+    for filename in ("allowlist", "permissions"):
+        (runtime/f"{filename}.json").write_text("[]")
     (runtime/"server.properties").write_text(
         "server-name=Blimp test\ngamemode=creative\nallow-cheats=true\nonline-mode=true\nallow-list=true\n"
         "transport=nethernet\nserver-port=49762\nserver-portv6=49763\nmax-players=1\nview-distance=12\n"
         "tick-distance=4\nlevel-name=blimp\ncontent-log-file-enabled=true\ncontent-log-console-output-enabled=true\n")
-    with (pack/"scripts/blimp.js").open("a", encoding="utf-8", newline="\n") as script:
-        script.write("\n"+(ROOT/"tools/blimp_audit.js").read_text())
+    with (pack/f"scripts/{controller}.js").open("a", encoding="utf-8", newline="\n") as script:
+        script.write("\n"+(ROOT/f"tools/{controller}_audit.js").read_text())
     return runtime, header["version"], hashes
 
 

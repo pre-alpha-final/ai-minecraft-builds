@@ -233,12 +233,12 @@ def draw(blocks):
             yield f"setblock {coords(p)} minecraft:{m}"
 
 
-def audit_commands(lines, expected):
+def audit_commands(lines, expected, event="blimp"):
     """Expand the actual function for both north yaw values and all other headings."""
     validate_public_lines(lines)
     commands = [s for s in lines if s and not s.startswith("#")]
     assert commands[:5] == list(SNAP_COMMANDS)
-    assert commands[-1] == REANCHOR_PREFIX + "scriptevent ai_minecraft_builds:blimp register"
+    assert commands[-1] == REANCHOR_PREFIX + f"scriptevent ai_minecraft_builds:{event} register"
     for low, high, push, pull in HEADINGS:
         chosen = f"execute if entity @s[rym={low},ry={high}] run "
         blocks = {}

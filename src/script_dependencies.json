@@ -13,5 +13,10 @@
     "entry": "scripts/blimp.js",
     "files": ["scripts/blimp.js", "scripts/blimp_parts.js"],
     "functions": []
+  },
+  "ai_minecraft_builds:galleon": {
+    "entry": "scripts/galleon.js",
+    "files": ["scripts/galleon.js", "scripts/galleon_parts.js"],
+    "functions": []
   }
 }
