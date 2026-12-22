@@ -18,7 +18,7 @@ Use `feature/<feature-name>` for new branches. Do not create Codex-specific bran
 - Most numbered `*_theme_park_*.mcfunction` files are standalone generated builds. They establish the current conventions for section comments, caret-relative placement, large foundations, decorative detail, and optional start/completion messages.
 - `src/structures/ai_minecraft_builds/` is the behavior-pack structure namespace. The folder name and identifiers used by `structure load` must agree.
 - Imported source models are optional working inputs and may not be committed after conversion. Record their filenames and relevant metadata in the generated build header; source assets outside `src/` and media under `docs/` are not included by the packager.
-- `build_ai_minecraft_pack.bat` runs `tools/package_builds.ps1` using Windows PowerShell. It packages only `src/manifest.json`, `src/functions`, and `src/structures`: the complete debug pack remains at repository-root `ai-minecraft-builds.mcpack`, and one self-contained pack per public build is written to `packs/<number>_<build_name>.mcpack`.
+- `build_ai_minecraft_pack.bat` runs `tools/package_builds.ps1` using Windows PowerShell. It packages the manifest, functions, structures and scripts. The debug pack includes all scripts. Individual packs include scripts declared in `src/script_dependencies.json` for their reachable `scriptevent` commands. The complete debug pack remains at repository-root `ai-minecraft-builds.mcpack`, and one self-contained pack per public build is written to `packs/<number>_<build_name>.mcpack`.
 - `packs/` is the generated individual-pack output folder. Keep its `.gitkeep`; generated `.mcpack` files and temporary archives are ignored by Git.
 
 Files whose names begin with `_` are internal implementation details, not public entry points. Every public build should have one obvious function name for the player to run.
@@ -116,6 +116,27 @@ For prompt-authored roller coasters, design quality and thematic identity take p
 - Render and inspect at least a top-down route projection for a large generated coaster. Reject or redesign obvious track cramming, accidental repetitive striping, weak landmark composition, or large areas whose only purpose is increasing counts.
 
 Jungle Leviathan is the positive layout reference. It uses a large footprint for bends, elevation changes, scenery, and open space. When a request compares scale to another attraction but prioritizes art direction and ride design, preserve the comparable physical envelope and landmark ambition without treating track length as the target.
+
+### The Mountain King without redstone constraints
+
+For a new version of [The Mountain King](README.md#the-mountain-king), keep the experience and choose the best Bedrock mechanism for it. The user explicitly lifted the redstone-only constraint for the follow-up. Scripts can drive the music, lighting and timing directly. Preserve the existing vanilla-redstone build 28 as a separate playable reference unless the user asks to replace it. Check the catalog and history before assigning the new number.
+
+**What the player should experience**
+
+- A literal, irregular mountain rises ahead. A monumental carved gateway, paired stone sentinels and a ceremonial ascent lead through a bend that blocks daylight. The reference image was for scale only. Art direction is open.
+- From the overlook, initially only a lever on a pedestal and a couple of torches should stand out. One flip starts Grieg's *In the Hall of the Mountain King*. The player can watch the whole show from there. No reset or second activation. Leave the halls illuminated after the last note.
+- Make the scale a surprise. Trace the bridge, reveal the chasm and stacked galleries below, then climb the columns and expose the colossal dwarves, treasury doors and vaulted ceiling. Use gold inlay, diamond ornaments, braided beards, axes and hammers. Save the seated king, crown and golden sun for the climax. Prioritize spectacle and clear sightlines over usable rooms. Check the view from the lever at several points in the music.
+
+**Music is the acceptance test**
+
+The user said the first arrangement started well, drifted away from the original and sounded entirely wrong at the end. Use the [piano score](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888) and [orchestral score](https://www.imslp.eu/files/imglnks/euimg/6/63/IMSLP893887-PMLP2533-grieg_peer_gynt_suite_no.1.pdf#page=26) to check the whole piece. Preserve the register changes, acceleration, crescendo and rests. Bars 74-88 have spaced strikes, two short replies, a drum roll and the closing B. Land the final reveal on that last attack.
+
+Build 28 v1.0.50 has a revised [88-bar reduction](tools/mountain_music.py). The revised performance has not been confirmed in game. The three voices, 0.1-second timing grid, 121.6-second duration and physical note-block range are all negotiable. Derive lighting cues from the chosen performance's timeline. Listen through the ending in Bedrock and report separately what was simulated.
+
+**Implementation references**
+
+- Start with [geometry](tools/mountain_geometry.py), [installer](tools/mountain_loading.py), [metrics](docs/mountain_king/metrics.json) and the [overlook projection](docs/mountain_king/hall.png). Build 28 spans 384 wide x 320 deep x 240 high with the lever at `^0 ^50 ^121`. Its wiring and five orchestra floors can be redesigned or omitted.
+- For scripts, see [Phoenix Awakening](src/scripts/phoenix.js) for site registration and facing. Use a unique event, register the controller in `src/scripts/main.js` and declare its dependencies in `src/script_dependencies.json`. Keep one-shot state per installation across reloads. Test distant cues after installer cleanup and verify the individual pack independently of the debug pack.
 
 ### Rideable redstone flying ships
 

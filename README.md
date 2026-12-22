@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26. Inferno Crossing uses 27 and The Mountain King uses 28.
 
 | Number | Command |
 | --- | --- |
@@ -55,6 +55,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 25 | `/function 25_phoenix_awakening` |
 | 26 | `/function 26_steampunk_blimp` |
 | 27 | `/function 27_inferno_crossing` |
+| 28 | `/function 28_mountain_king` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -266,6 +267,31 @@ Two **40 × 2** copper decks extend in opposite directions over an open lava can
 The installed mechanism uses only vanilla blocks. The [deck cutaway](docs/inferno_crossing/cutaway.png) illustrates six of the ten stages with the walls and roofs removed. [Bedrock server checks](docs/inferno_crossing/bedrock_runtime_check.json) cover all four orientations and two cycles with the pack removed. The headless tests used simulated button presses and temporary loaded areas. Real-player movement, audio and client chunk loading still need an in-game check.
 
 [Generator](tools/generate_inferno.py) · [Server test](tools/validate_inferno_bedrock.py) · [Redstone layout](tools/inferno_circuit.py) · [Placement metrics](docs/inferno_crossing/metrics.json)
+
+## The Mountain King
+
+![Voxel projection of the approach and sentinels](docs/mountain_king/mountain.png)
+
+Climb past the two gatekeepers and go around either side of the gold diamond at the top. Two torches mark a lever overlooking the chasm. Stand beside the lever, look across the bridge and use it once. Stay there for the performance. The orchestra is beneath you.
+
+1. Use a disposable Classic Flat Overworld or back up first. Enable cheats, import and activate **`packs/28_mountain_king.mcpack` version 1.0.50** and reopen the world. Try 12 chunks of simulation distance and at least 16 chunks of render distance. These are suggested settings pending client tests.
+2. Stand on level ground at the front center, face a cardinal direction and look horizontally. Reserve **384 wide x 320 deep x 240 high**, from `^-192 ^-4 ^24` through `^191 ^235 ^343`. The loader replaces terrain, including air. Feet Y must be -60 through 84. Leave nine ticking-area slots free.
+3. Run `/function 28_mountain_king` once. Wait for the ready message before approaching. The loader checks 70 sample blocks across 35 structures and releases its temporary areas. The lever is at `^0 ^50 ^121` relative to the snapped start.
+4. Save a copy before pulling the lever if you want to replay. The piston moves a redstone block into a permanent contact. The light stays on and there is **no reset**. Avoid the edges of the overlook and bridge.
+
+![Projection of the final lighting from beside the pedestal](docs/mountain_king/hall.png)
+
+The individual pack contains no audio files or scripts.
+
+The three-voice arrangement follows the 88 bars of Grieg's [piano score](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888) and [orchestral score](https://www.imslp.eu/files/imglnks/euimg/6/63/IMSLP893887-PMLP2533-grieg_peer_gynt_suite_no.1.pdf#page=26). The march climbs through three 24-bar statements. The spaced chord strikes, two short replies and drum roll lead to a final B at **2:01.2**, timed with the last lamps. The score spans 121.6 seconds at normal tick speed. Redstone quantizes the rhythm to tenths of a second.
+
+**Upgrading from 1.0.49** requires placing the mountain again in a clear plot. Importing the update leaves existing note blocks and delays unchanged.
+
+The installer uses 48 public commands and 295 callback commands to place 6,409,002 non-air blocks. After installation, vanilla redstone drives 1,117 tuned note blocks on five floors and 11,221 lamps at 547 modeled activation times. Both illustrations project the generated voxels with approximate light. The revised performance still needs in-game listening and timing checks.
+
+[Generator](tools/generate_mountain_king.py) | [Score](tools/mountain_music.py) | [Wiring](tools/mountain_lights.py) | [Metrics](docs/mountain_king/metrics.json)
+
+Run `python tools/generate_mountain_king.py --check` to validate the assets and compare their bytes, or omit `--check` to regenerate. Run `python tools/mountain_preview.py` to render both views with NumPy, SciPy and Pillow. Rebuild and reimport after changing packaged source. After packaging, `python tools/mountain_audio.py` compares the packed notes with the score.
 
 ## Placement and compatibility details
 
