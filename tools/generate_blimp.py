@@ -15,6 +15,7 @@ COPPER, BRASS = "waxed_cut_copper", "gold_block"
 DARK, WOOD = "dark_oak_planks", "spruce_planks"
 CANVAS, TRIM = "smooth_sandstone", "waxed_oxidized_cut_copper"
 LIGHT = "sea_lantern"
+GLASS, HELM = "glass", "light_blue_stained_glass"
 HEADINGS = [(-1, 1, 2, 3), (89, 91, 5, 4), (179, 180, 3, 2),
             (-180, -179, 3, 2), (-91, -89, 4, 5)]
 
@@ -91,44 +92,39 @@ def hub(z):
 
 
 def pilot():
-    # Keep 23's floor and both guards on the honey side. Begin with the gap closed.
-    engine = Engine(0, 3, 20)
-    engine.add(0, 1, 0, -1, HONEY)
-    for z in (-1, 0, 1):
+    # Hang the floor from the port edge. Put the drive under the helm to
+    # leave a clear vertical sightline straight down through the glass.
+    engine = Engine(0, 3, 21)
+    for z in (-2, -1, 0):
         engine.add(0, 2, 1, z, HONEY)
-        engine.add(0, 1, 1, z, COPPER if z == 0 else HONEY)
-        if z:
-            engine.add(0, 1, 2, z, COPPER if z > 0 else DARK)
-    engine.add(0, 2, 2, 0, DARK)  # port guard, twelfth block on this pull
-    for z in (1, 2, 3):
-        if z > 1:
-            engine.add(1, 0, 0, z, SLIME)
-        engine.add(1, 0, -1, z, DARK)
-        engine.add(1, 0, 1, z, WOOD if z < 3 else LIGHT)
-    engine.add(1, 1, 0, 3, BRASS)
+        engine.add(0, 1, 1, z, GLASS if z == -1 else HONEY)
+        if z != -1:
+            engine.add(0, 1, 2, z, HELM if z == 0 else GLASS)
+    engine.add(0, 2, 2, -1, GLASS)
+    engine.add(1, 0, -1, 1, LIGHT)
     return engine
 
 
-def guard():
-    # Ride the same pull as the floor. The extra pair keeps the pilot's rear
-    # piston within budget and lets the backrest push at torso height too.
-    engine = Engine(-2, 6, 20)
-    engine.add(0, 2, -1, 0, DARK)
-    engine.add(0, 2, 0, 0, HONEY)
-    engine.add(0, 2, 0, -1, HONEY)
-    engine.add(0, 3, 0, -1, DARK)
-    return engine
+def guards():
+    # Split the side guard and upper backrest across two synchronized pulls.
+    # No piston or adhesive crosses the rider's horizontal line of sight.
+    side = Engine(-2, 5, 20)
+    side.add(0, 2, 0, 0, GLASS)
+    overhead = Engine(0, 8, 19)
+    overhead.add(0, 1, -1, 0, HONEY)
+    overhead.add(0, 1, -2, 0, GLASS)
+    return [side, overhead]
 
 
 def spar(side, z):
-    # The outer columns carry the suspension ropes and wooden gunwales.
-    engine = Engine(5 if side > 0 else -4, 5, z, (-side, 0))
+    # Raise the suspension above eye level and finish it with glass pendants.
+    engine = Engine(5 if side > 0 else -4, 7, z, (-side, 0))
     for half, adhesive in enumerate((HONEY, SLIME)):
         u = 1-half
-        for v in range(-1, 4):
-            if v:
-                engine.add(half, u, v, half, adhesive)
-            engine.add(half, u, v, 2 if half else -1, (DARK, WOOD, COPPER, DARK, BRASS)[v+1])
+        engine.add(half, u, -1, half, GLASS)
+        engine.add(half, u, 1, half, adhesive)
+        engine.add(half, u, 0, 2 if half else -1, DARK)
+        engine.add(half, u, 1, 2 if half else -1, BRASS)
     return engine
 
 
@@ -163,14 +159,14 @@ def sections():
     yield "Inner gas cells", [panel(i, 0, 2, z) for z in (13, 19, 25, 30) for i in range(4)]
     yield "Suspension", [spar(side, z) for side in (-1, 1) for z in (18, 24)]
     yield "Keel", [keel(-3), keel(3)]
-    yield "Gondola and copper helm", [pilot(), guard()]
+    yield "Glass gondola and blue helm", [pilot(), *guards()]
 
 
 def shifted(p, dz):
     return p[0], p[1], p[2]+dz
 
 
-def validate(engines, stairs):
+def validate(engines):
     for offsets in ((0, 0), (0, 1), (1, 1)):
         cells = {}
         for index, engine in enumerate(engines):
@@ -178,19 +174,21 @@ def validate(engines, stairs):
                 assert len(blocks) <= 12
                 for pos, material in blocks.items():
                     p = shifted(pos, offsets[half])
-                    assert p not in cells and p not in stairs, (p, index, cells.get(p))
+                    assert p not in cells, (p, index, cells.get(p))
                     cells[p] = index, half, material
         # Both side walls and the two-block backrest must travel with the
         # floor even while the bow is a block ahead of the rear assemblies.
-        cockpit = {(1, 4, 20): COPPER, (1, 5, 21): COPPER, (0, 5, 20): DARK,
-                   (2, 5, 20): DARK, (1, 5, 19): DARK, (1, 6, 19): DARK}
+        cockpit = {(1, 4, 20): GLASS, (1, 5, 21): HELM, (0, 5, 20): GLASS,
+                   (2, 5, 20): GLASS, (1, 5, 19): GLASS, (1, 6, 19): GLASS}
         for p, expected in cockpit.items():
             assert cells[shifted(p, offsets[0])][1:] == (0, expected)
-        assert all((1, y, 20+offsets[0]) not in cells for y in range(5, 9))
+        assert all((1, y, 20+offsets[0]) not in cells for y in range(5, 8))
+        # No opaque blocks at standing eye height, or under the glass floor.
+        assert all(m == GLASS for (_, y, _), (_, _, m) in cells.items() if y == 6)
+        assert all((1, y, 20+offsets[0]) not in cells for y in range(1, 4))
         if offsets == (0, 0):
-            for z in range(11, 20):
-                foot = min(z-10, 7)
-                assert all((1, y, z) not in cells for y in range(foot, foot+3))
+            # Fly in from behind over the left glass guard at feet height 6.
+            assert all((2, y, z) not in cells for z in range(21) for y in (6, 7))
 
         for (x, y, z), (index, half, material) in cells.items():
             if material in (PUSH, PULL):
@@ -198,7 +196,6 @@ def validate(engines, stairs):
             if material not in (HONEY, SLIME):
                 continue
             for neighbor in ((x+1,y,z), (x-1,y,z), (x,y+1,z), (x,y-1,z), (x,y,z-1), (x,y,z+1)):
-                assert neighbor not in stairs
                 if neighbor in cells:
                     other, _, block = cells[neighbor]
                     if index != other:
@@ -270,18 +267,18 @@ def audit_commands(lines, expected):
 def generate():
     groups = list(sections())
     engines = [e for _, group in groups for e in group]
-    stairs = {(1, y, 11+i): WOOD for i in range(7) for y in range(i+1)}
-    stairs[1, 6, 18] = WOOD  # overhang clears the flight deck adhesive below
-    validate(engines, stairs)
+    validate(engines)
     parts = [{p: m for e in engines for p, m in e.parts[h].items()} for h in (0, 1)]
     n = sum(map(len, parts))
     bounds = [(min(axis), max(axis)) for axis in zip(*parts[0], *parts[1])]
     print(len(engines), "engines,", n, "moving blocks,", bounds)
-    body = ["# === Stationary boarding stair ===", *draw(stairs)]
+    body = []
     for title, group in groups:
-        body.extend(["", f"# === {title} ==="])
+        if body:
+            body.append("")
+        body.append(f"# === {title} ===")
         body.extend(draw({p: m for e in group for part in e.parts for p, m in part.items()}))
-    body.extend(["", "# === Register the docked blimp ===", "scriptevent ai_minecraft_builds:blimp register"])
+    body.extend(["", "# === Register the blimp ===", "scriptevent ai_minecraft_builds:blimp register"])
     total = sum(bool(line) and not line.startswith("#") for line in body) + 5
     assert total < 10000 and bounds == [(-8, 9), (1, 27), (6, 39)]
     header = [
@@ -289,14 +286,14 @@ def generate():
         f"# Run /function {NAME} once in an empty Overworld site. Back up or use a disposable world.",
         "# Stand on level ground behind the tail, face a cardinal direction and look horizontally.",
         "# Moving ship 18 wide x 34 long x 27 high: ^-8 ^1 ^6 to ^9 ^27 ^39. Feet Y -60 to 291.",
-        "# Keep ^-9 ^0 ^5 to ^10 ^28 ^41 and the route ahead clear. Placement overwrites blocks.",
-        "# Walk up the stairs and over the backrest. Drop onto the copper floor at ^1 ^4 ^20.",
-        "# Use the front copper guard to start, stop or resume. Pistons carry the rider straight ahead.",
-        f"# {n} moving blocks + {len(stairs)} stair blocks. {total} commands. Generated by tools/generate_blimp.py.",
+        "# Keep ^-9 ^0 ^5 to ^10 ^28 ^39 clear for placement. Flight erases a 20 x 29 tunnel up to 5 blocks ahead.",
+        "# In Creative, fly over the left glass guard and land on the glass floor at ^1 ^4 ^20.",
+        "# Use the light blue front guard to start, stop or resume. Pistons carry the rider straight ahead.",
+        f"# {n} moving blocks. {total} commands. Generated by tools/generate_blimp.py.",
         "",
     ]
     lines = transform_public_lines(header + body)
-    audit_commands(lines, {**stairs, **parts[0], **parts[1]})
+    audit_commands(lines, {**parts[0], **parts[1]})
     print(total, "commands")
     data = ["// Generated by tools/generate_blimp.py. Local coordinates at rest, grouped by material."]
     for name, blocks in zip(("rear", "front"), parts):

@@ -12,7 +12,7 @@ def render():
     colors = {
         g.DARK: '553525', g.WOOD: 'af7149', g.SLIME: '95bd57', g.HONEY: 'fda52b',
         g.LIGHT: 'f3ffff', g.CANVAS: 'ffe6b4', g.COPPER: 'd77846', g.TRIM: '419686',
-        g.PUSH: '797069', g.PULL: '83765b', g.BRASS: 'ffbc32',
+        g.PUSH: '797069', g.PULL: '83765b', g.BRASS: 'ffbc32', g.GLASS: 'd6faff', g.HELM: '52ccff',
     }
     width, height = 2700, 2100
     im = Image.new("RGB", (width, height))

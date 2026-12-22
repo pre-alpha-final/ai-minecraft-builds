@@ -141,7 +141,10 @@ def run(args):
                 "a transient location miss and a three-tick rider update delay on the south flight. "
                 "No client input or live player tested.",
         flights="Blocked fin, manual launch, park after 3 blocks, resume for 47 more. Each inspection "
-                "checks every moving block, pistons, sockets, raised stairs, side guards, backrest and passenger position.",
+                "checks every moving block, pistons, sockets, side guards, backrest and passenger position.",
+        placement="Verified the former stair and landing footprint was empty before launch.",
+        tunnel="A 20 x 29 x 16 obsidian wall per heading. Checked initial five slices, untouched sixth "
+               "slice, exterior markers, parking, full passages, blocked fin, reload, missing trim and pilot exit.",
         results=[json.loads(line.split("BLIMP PARK ")[1]) for line in first if "BLIMP PARK " in line],
         columns=["forward x", "forward z", "blocks traveled", "passenger position"],
         fault="A deliberately unpowered engine during push inhibited the pull, including on retry.",

@@ -1,13 +1,13 @@
-// The only blocks this controller ever writes are temporary redstone sources.
 // All motion, including the pilot's floor, comes from ordinary Bedrock pistons.
-import { system, world } from "@minecraft/server";
+import { BlockVolume, system, world } from "@minecraft/server";
 import { rear, front } from "./blimp_parts.js";
 
 const prefix = "blimp26:";
 const fleet = new Map();
 const air = "minecraft:air";
 const power = "minecraft:redstone_block";
-const helm = "minecraft:waxed_cut_copper";
+const helm = "minecraft:light_blue_stained_glass";
+const nose = 39;
 const push = rear.piston.map(([x, y, z]) => [x, y, z - 1]);
 // The sticky pistons have already advanced one block when they receive power.
 const pull = front.sticky_piston.map(([x, y, z]) => [x, y, z + 2]);
@@ -44,6 +44,8 @@ function clearance(gap) {
 }
 
 const atRest = clearance(false);
+const insideHull = atRest.filter(([, , z]) => z <= nose);
+const pastNose = atRest.filter(([, , z]) => z > nose);
 const between = clearance(true);
 // A sticky head occupies the cell behind its advanced base until power drops.
 const extended = new Set([...pull, ...front.sticky_piston].map(p => p.join()));
@@ -72,6 +74,17 @@ function checkEmpty(ship, points) {
             throw new Error("Clear the route at " + [x, y, z].join(" ") + ".");
         }
     }
+}
+
+// Only clear on a verified, piloted departure. Both corners follow the
+// settled hull, independent of the pilot's view. Require all chunks loaded.
+function clearAhead(ship) {
+    const from = position(ship, [-9, 0, nose + 1]);
+    const to = position(ship, [10, 28, nose + 5]);
+    ship.dimension.fillBlocks(new BlockVolume(from, to), air, {
+        blockFilter: { excludeTypes: [air] },
+        ignoreChunkBoundErrors: false
+    });
 }
 
 function verify(ship, rearStep, frontStep, powered = "") {
@@ -174,7 +187,9 @@ function advance(ship, rider) {
         return;
     }
     ship.waitUntil = undefined;
-    checkEmpty(ship, atRest);
+    checkEmpty(ship, insideHull);
+    clearAhead(ship);
+    checkEmpty(ship, pastNose);
     switchPower(ship, "push", true);
 }
 
@@ -187,7 +202,7 @@ function interact(ship, rider) {
         return;
     }
     if (!aboard(ship, rider, ship.phase === "settle" ? 1 : 0)) {
-        tell(rider, "Stand on the copper floor between the guards.");
+        tell(rider, "Stand on the glass floor between the guards.");
         return;
     }
     ship.pilot = rider.id;
@@ -252,7 +267,7 @@ system.afterEvents.scriptEventReceive.subscribe(event => {
         ship.key ??= prefix + fleet.size;
         save(ship, "idle");
         fleet.set(ship.key, ship);
-        tell(builder, "Climb the spruce steps and walk over the backrest. Drop onto copper. Use the front guard once to fly and again to stop.");
+        tell(builder, "Fly over the left glass guard and land on the glass floor. Use the blue helm to fly or stop. Flight erases a 20 x 29 tunnel up to 5 blocks ahead!");
     } catch (error) {
         tell(builder, "Registration failed. " + error.message);
     }

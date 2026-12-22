@@ -3,57 +3,19 @@
   "version": [
     1,
     0,
-    47
+    53
   ],
   "production_sha256": {
-    "functions/26_steampunk_blimp.mcfunction": "58422bc759dc5e30ef91bd60459400f1cd9685d6e151a28ddbe709a96dd5da7a",
-    "manifest.json": "13cf23d43f4f6950fd34d21364c0874e229688d28aa162aa473d9e9ee940d431",
-    "scripts/blimp.js": "7a476557042c89bb9ed2c1b1d386908da3b714ba7bda7d16e9a08e5c0bbbb389",
-    "scripts/blimp_parts.js": "a200420b58c24578e94667aaf522b6516040b5a23c6ad4ac3e8ea223d8f3bf6b"
+    "functions/26_steampunk_blimp.mcfunction": "cd8538d19a6da19c50e97b6244928b92e2bc22f0756e35b4cd814f2b076ce067",
+    "manifest.json": "71ae01370695b7dba5b22790852697a3fc9dabe4399c760eb661e3baa0a23a46",
+    "scripts/blimp.js": "b402a8fa59407b9143eb81a05089f8bf9594bfc36abb9499fbc96e7845e800bd",
+    "scripts/blimp_parts.js": "e32eeb7deb8c7effb27465864a2f0720e6c1cae22cd3e0e4c3679df32fe6404a"
   },
   "harness": "Disposable Classic Flat, feet Y -60. Test-only ticking areas, separate armor stands for executor and passenger. Appended blimp_audit.js simulates first, duplicate and held interactions, a transient location miss and a three-tick rider update delay on the south flight. No client input or live player tested.",
-  "flights": "Blocked fin, manual launch, park after 3 blocks, resume for 47 more. Each inspection checks every moving block, pistons, sockets, raised stairs, side guards, backrest and passenger position.",
+  "flights": "Blocked fin, manual launch, park after 3 blocks, resume for 47 more. Each inspection checks every moving block, pistons, sockets, side guards, backrest and passenger position.",
+  "placement": "Verified the former stair and landing footprint was empty before launch.",
+  "tunnel": "A 20 x 29 x 16 obsidian wall per heading. Checked initial five slices, untouched sixth slice, exterior markers, parking, full passages, blocked fin, reload, missing trim and pilot exit.",
   "results": [
-    [
-      0,
-      1,
-      0,
-      {
-        "x": 8193.5,
-        "y": -55,
-        "z": 8212.5
-      }
-    ],
-    [
-      -1,
-      0,
-      0,
-      {
-        "x": 8428.5,
-        "y": -55,
-        "z": 8193.5
-      }
-    ],
-    [
-      0,
-      -1,
-      0,
-      {
-        "x": 8703.5,
-        "y": -55,
-        "z": 8172.5
-      }
-    ],
-    [
-      1,
-      0,
-      0,
-      {
-        "x": 8980.5,
-        "y": -55,
-        "z": 8191.5
-      }
-    ],
     [
       0,
       1,
