@@ -13,8 +13,9 @@ tell = function(rider, message) {
 };
 
 function press(ship, pilot, first = true) {
-    const current = block(ship, floor);
-    const target = current.typeId === honey ? current : block(ship, floor, 1);
+    const raised = ship.phase === "idle" && ship.testGuard;
+    const step = block(ship, floor).typeId === honey ? 0 : 1;
+    const target = raised ? block(ship, backstop) : block(ship, floor, step + 1);
     const event = { block: target, player: pilot, isFirstEvent: first };
     useHelm(event);
     if (!event.cancel) throw new Error("Unrecognized helm");
@@ -29,6 +30,13 @@ checkRoute = function(ship) {
     route(ship);
 };
 
+function depositSnow(ship, point) {
+    const b = block(ship, point);
+    if (b.typeId !== air) throw new Error("Occupied snow fixture " + point);
+    b.setType("minecraft:snow_layer");
+    if (b.typeId !== "minecraft:snow_layer") throw new Error("Missing snow fixture");
+}
+
 const realMove = moveShell;
 moveShell = function(ship) {
     if (ship.hold) throw unavailable;
@@ -40,6 +48,8 @@ moveShell = function(ship) {
         log("PENDING");
         throw unavailable;
     }
+    // Fresh snow after preflight, while the honey is already one step ahead.
+    if (ship.snowing) depositSnow(ship, [0, 33, 26]);
     realMove(ship);
 };
 
@@ -50,7 +60,15 @@ function inspect(ship, pilot, distance) {
     }
     verifyDock(ship);
     checkShell(ship);
-    for (let y = 2; y < 14; y++) if (block(ship, [0, y, 27]).typeId !== air) throw new Error("Floor view");
+    for (const z of [27, 28]) {
+        for (let y = 2; y < 14; y++) if (block(ship, [0, y, z]).typeId !== air) throw new Error("Floor view");
+        if (block(ship, [0, 15, z]).typeId !== (z === 27 ? honey : air)) throw new Error('Backstop');
+        const location = position(ship, [0, 15, z]);
+        location.x += .5;
+        location.z += .5;
+        if (actualAboard(ship, { dimension: ship.dimension, location }) !== (z === 28)) throw new Error("Boarding");
+        if (block(ship, [0, 14, z]).typeId !== honey) throw new Error("Short deck");
+    }
     if (block(ship, [0, 14, 27]).typeId !== honey ||
         block(ship, [0, 14, 26]).typeId !== "minecraft:piston" ||
         block(ship, [0, 3, 0]).typeId !== "minecraft:nether_brick") throw new Error("Bow or keel position");
@@ -63,17 +81,24 @@ function fly(ship, pilot, steps, done) {
     const dest = position(ship, [0, 0, steps - 1]);
     press(ship, pilot);
     let elapsed = 0, stopping = false;
+    const pulses = [];
     const run = system.runInterval(() => {
         if (++elapsed > steps * 32 + 60) throw new Error("Timeout");
+        if (ship.phase === "push" && pulses[pulses.length - 1] !== ship.activated) pulses.push(ship.activated);
         if (elapsed === 2) press(ship, pilot);
         if (elapsed === 4) press(ship, pilot, false);
-        if (!stopping && ship.phase === "retract" && ship.origin.x === dest.x && ship.origin.z === dest.z) {
+        if (!stopping && ship.phase === "push" && system.currentTick - ship.activated === 4 && ship.origin.x === dest.x && ship.origin.z === dest.z) {
             press(ship, pilot);
             stopping = true;
         }
         if (elapsed > 4 && !ship.pilot) {
             system.clearRun(run);
             if (!stopping) throw new Error("Early stop " + JSON.stringify([ship.origin, ship.phase, pilot.location]));
+            if (pulses.length !== steps) throw new Error("Wrong pulse count");
+            if (steps > 3) {
+                const ticks = pulses[steps - 1] - pulses[0];
+                log("RATE " + JSON.stringify({ dx: ship.dx, dz: ship.dz, blocks: steps - 1, ticks }));
+            }
             done();
         }
     }, 1);
@@ -103,11 +128,24 @@ system.afterEvents.scriptEventReceive.subscribe(e => {
         interact(ship, pilot);
         if (ship.pilot || block(ship, [0, 2, 33]).typeId !== wall) throw new Error("Hull fault");
         trim.setType(original);
+        const gap = block(ship, [0, 36, 17]);
+        gap.setType(wall);
+        interact(ship, pilot);
+        if (ship.pilot || gap.typeId !== wall) throw new Error("Solid obstruction ignored");
+        gap.setType(air);
+        depositSnow(ship, [0, 36, 17]);
+        depositSnow(ship, [0, 16, 27]);
+        ship.snowing = true;
         ship.waits = 2;
         fly(ship, pilot, 3, () => {
             inspect(ship, pilot, 3);
             system.runTimeout(() => {
-                if (block(ship, [0, 2, 36]).typeId !== air || block(ship, [0, 2, 37]).typeId !== wall) throw new Error("Cut ahead");
+                // Each cut precedes movement, so the tenth cleared layer is now nine past the nose.
+                for (const x of [-13, 0, 13]) for (const y of [2, 20, 41]) {
+                    if (block(ship, [x, y, 41]).typeId !== air || block(ship, [x, y, 42]).typeId !== wall) throw new Error("Cut ahead");
+                }
+                depositSnow(ship, [0, 33, 26]);
+                ship.testGuard = true;
                 fly(ship, pilot, distance - 3, () => {
                     inspect(ship, pilot, distance);
                     // Sweep the entire wake in small batches to check for debris.
@@ -143,7 +181,7 @@ system.afterEvents.scriptEventReceive.subscribe(e => {
         verifyPiston(ship, 1, "Retracted");
         verifyHoney(ship, 1);
         press(ship, pilot);
-        system.runTimeout(() => pilot.remove(), 7);
+        system.runTimeout(() => pilot.remove(), 3);
         system.runTimeout(() => {
             inspect(ship, undefined, distance + 2);
             log("RECOVERED");

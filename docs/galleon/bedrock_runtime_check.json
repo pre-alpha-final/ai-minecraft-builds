@@ -3,16 +3,43 @@
   "version": [
     1,
     0,
-    59
+    65
   ],
   "production_sha256": {
-    "functions/29_fantasy_sky_galleon.mcfunction": "94497d41fcf07f401a7b8c216652208fb93a4e4770c537c6e72177eeee907d99",
-    "manifest.json": "27c0c85f9371ed4a61515641d9bea373a8bf0c694b689bdb51442acea6081151",
-    "scripts/galleon.js": "8c6d5b5b8df1ab80d5f1c71a406230221315859006262b9588010d6d3e22130c",
-    "scripts/galleon_parts.js": "620492dc5385883ca9b78f5fa0c23a5f50cefb0d236685fd43385ad4279b4e67"
+    "functions/29_fantasy_sky_galleon.mcfunction": "4cbff48e27ed87be25e720e1a976ce982e56ddb0281ab8509a0617625e7e795a",
+    "manifest.json": "86867c92a7aabc81cc62b7cffb9226d91e1e67f5d25266d24787742333f6ce40",
+    "scripts/galleon.js": "bdd7589c65bd2547f59151479bd0d4456c10879309543673dc51d66bbb46bc0d",
+    "scripts/galleon_parts.js": "7f43ba7664f46c5b183d923f8969a0856ecd3fafde35661347ba3922c183fd74"
   },
   "harness": "Disposable Classic Flat, feet Y -60, tick distance 4, test ticking areas. Stationary armor stand for placement. Appended galleon_audit.js simulates pilot presence, helm events and two unavailable route probes per flight. No rider retention, camera or natural chunk loading tested.",
-  "tests": "Missing nose prevents launch. Cross an obsidian wall, park after 3, resume. Check bow and keel offsets, bare honey and piston placement, full shell, cleared wake and all four tunnel edges.",
+  "tests": "Missing nose and solid obstruction prevent launch. Place snow layers before launch, on resume and at every shell shift. Cross an obsidian wall, park after 3, resume. Check bow and keel offsets, front footplate, raised rear honey, boarding position and piston placement, full shell, cleared wake, ten-block cut depth and all four tunnel edges.",
+  "cruise": "Measured between first and last rear pulses after resuming, excluding startup and parking.",
+  "timing": [
+    {
+      "dx": 0,
+      "dz": 1,
+      "blocks": 76,
+      "ticks": 457
+    },
+    {
+      "dx": -1,
+      "dz": 0,
+      "blocks": 76,
+      "ticks": 457
+    },
+    {
+      "dx": 0,
+      "dz": -1,
+      "blocks": 76,
+      "ticks": 457
+    },
+    {
+      "dx": 1,
+      "dz": 0,
+      "blocks": 76,
+      "ticks": 457
+    }
+  ],
   "columns": [
     "forward x",
     "forward z",

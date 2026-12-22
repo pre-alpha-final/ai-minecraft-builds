@@ -298,19 +298,19 @@ Run `python tools/generate_mountain_king.py --check` to validate the assets and 
 
 ## Fantasy Sky Galleon
 
-![Red and gold sky galleon with an open bow and bare honey pilot station](docs/galleon/overview.png)
+![Red and gold sky galleon with an open bow and honey pilot station with a rear backstop](docs/galleon/overview.png)
 
-The wooden bow slopes forward three blocks from the keel and tapers to a single block under the piston. The honey extends one block beyond the hull for an open view forward and down.
+The wooden bow slopes forward three blocks from the keel and tapers to a single block under the piston. Two honey blocks extend forward in a row. A third sits on the rear block as a backstop, leaving the view forward and down open.
 
-**Use a disposable Creative world or back up first.** Flight permanently erases a tunnel **27 blocks wide and 40 high** up to five blocks beyond the nose, including other builds. The first cut runs from `^-13 ^2 ^33` through `^13 ^41 ^37`. The unguarded pilot can slip off.
+**Use a disposable Creative world or back up first.** Flight permanently erases a tunnel **27 blocks wide and 40 high** up to ten blocks beyond the nose, including other builds. The first cut runs from `^-13 ^2 ^33` through `^13 ^41 ^42`. The ship clears snow layers blocking the hull or the honey drive, including when you resume. Sand or gravel can still fall in from above. The front and sides remain open and you can still slip off.
 
-1. Import and activate `packs/29_fantasy_sky_galleon.mcpack` version **1.0.59**, enable cheats and reopen the world. Spawn a fresh ship in a clear spot. Older ships have a different hull and will fail the preflight check.
+1. Import and activate `packs/29_fantasy_sky_galleon.mcpack` version **1.0.65**, enable cheats and reopen the world. A parked 1.0.63 or 1.0.64 ship needs no changes. To reuse a parked 1.0.62 ship, move the outermost honey block onto the honey block next to the piston.
 2. Stand on level ground in the Overworld with feet Y **-60 through 278**, face a cardinal direction and look horizontally. Reserve `^-13 ^2 ^-32` through `^13 ^41 ^32` for placement.
 3. Run `/function 29_fantasy_sky_galleon` once. The **25 wide x 65 long x 38 high** ship centers directly overhead. Its keel starts three blocks above your feet.
-4. Fly around the side to the bow. Land in the center of the single honey block at `^0 ^14 ^27`, 27 blocks forward and 14 up from the start. Turn off Creative flight so your feet rest on the honey.
-5. Look down and **use the honey with an empty hand**. Release the button and look around. Use the honey again to park after the current step or resume. If terrain stays unloaded, increase simulation distance and try again.
+4. Fly around the side to the bow. Land on the lower front honey block at `^0 ^14 ^28`, 28 forward and 14 up from the start. Face forward with the raised honey behind your legs. Turn off Creative flight so your feet rest on the honey.
+5. Look down and **use the honey with an empty hand**. Release the button and look around. Use the honey again to park after the current push or resume. If terrain stays unloaded, increase simulation distance and try again.
 
-The standalone function places **4,982 blocks in 1,423 commands**. A regular piston pushes the honey one block. The script waits for retraction, resets the piston behind the honey and moves the decorative shell. Only block physics carries the rider. The script checks for the pilot before each push and waits for another press after a world reload.
+The standalone function places **4,984 blocks in 1,424 commands**. A single rear piston pushes the honey one block every six game ticks in steady flight (about 3.3 blocks per second at 20 TPS). Once the honey arrives, the script resets the piston and moves the shell. Only block physics carries the rider. The script checks for the pilot before each push and waits for another press after a world reload.
 
 The [generator](tools/generate_galleon.py) checks clearance and all four headings. The [server test](tools/validate_galleon_bedrock.py) simulates pilot presence with chunks held loaded. The [results](docs/galleon/bedrock_runtime_check.json) cover the drive and ship. The server test does not measure rider grip, camera smoothness or natural chunk loading.
 

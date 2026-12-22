@@ -1,17 +1,18 @@
 // One regular piston moves the honey. Only the piston and shell get repositioned.
 import { BlockVolume, system, world } from "@minecraft/server";
-import { floor, shell } from "./galleon_parts.js";
+import { backstop, deckLength, floor, shell } from "./galleon_parts.js";
 
 const fleet = new Map();
 const prefix = "galleon29:honey:";
 const air = "minecraft:air";
+const snowLayer = "minecraft:snow_layer";
 const power = "minecraft:redstone_block";
 const honey = "minecraft:honey_block";
 const piston = [floor[0], floor[1], floor[2] - 1];
 const socket = [floor[0], floor[1], floor[2] - 2];
-const passenger = [floor[0], floor[1] + 1, floor[2]];
+const passenger = [floor[0], floor[1] + 1, floor[2] + 1];
 const cutStart = [-13, 2, 33];
-const cutEnd = [13, 41, 37];
+const cutEnd = [13, 41, 42];
 const unavailable = new Error("Waiting for terrain.");
 
 function position(ship, [x, y, z], step = 0) {
@@ -67,6 +68,13 @@ for (const { p, type } of skin.values()) {
     if (!skin.has(next.join())) edits.push({ p: next, before: air, after: type });
 }
 
+// Only remove deposited layers in spaces the drive or hull needs empty.
+// Required ship blocks must still match exactly, even in a snowstorm.
+function clearGap(b) {
+    if (b.typeId === snowLayer) b.setType(air);
+    if (b.typeId !== air) mismatch(b);
+}
+
 function checkShell(ship) {
     for (const { p, type } of skin.values()) {
         const b = block(ship, p);
@@ -74,8 +82,7 @@ function checkShell(ship) {
     }
     for (const { p, before } of edits) {
         if (before !== air || p[2] >= cutStart[2]) continue;
-        const b = block(ship, p);
-        if (b.typeId !== air) mismatch(b);
+        clearGap(block(ship, p));
     }
 }
 
@@ -86,24 +93,33 @@ function moveShell(ship) {
     for (const { p, before, after } of edits) {
         const b = block(ship, p);
         if (b.typeId === after) continue;
-        if (b.typeId !== before) mismatch(b);
+        // Snow can land during the piston stroke or a paused shell update.
+        if (b.typeId !== before && !(b.typeId === snowLayer && (before === air || after === air))) mismatch(b);
         changes.push([b, after]);
     }
     for (const [b, after] of changes) b.setType(after);
-    for (const [b, after] of changes) if (b.typeId !== after) mismatch(b);
+    for (const [b, after] of changes) {
+        if (after === air) clearGap(b);
+        else if (b.typeId !== after) mismatch(b);
+    }
 }
 
 function checkClearance(ship) {
     // Check both positions of the honey for adhesion, collision and headroom.
     const [x, y, z] = floor;
-    const points = [socket, [x, y, z + 1], [x, y, z + 2]];
-    for (const v of [z, z + 1]) {
+    const points = [socket, [x, y, z + deckLength], [x, y, z + deckLength + 1]];
+    for (let v = z; v <= z + deckLength; v++) {
         points.push([x - 1, y, v], [x + 1, y, v], [x, y - 1, v],
-            [x, y + 1, v], [x, y + 2, v], [x, y + 3, v]);
+            [x, y + 2, v], [x, y + 3, v]);
+        if (v !== z) points.push([x, y + 1, v]);
+    }
+    // The raised honey moves into the old passenger space.
+    points.push([x, y + 1, z - 1]);
+    for (const v of [z, z + 1]) {
+        points.push([x - 1, y + 1, v], [x + 1, y + 1, v]);
     }
     for (const p of points) {
-        const b = block(ship, p);
-        if (b.typeId !== air) mismatch(b);
+        clearGap(block(ship, p));
     }
 }
 
@@ -116,8 +132,12 @@ function verifyPiston(ship, step, state) {
 }
 
 function verifyHoney(ship, step) {
-    const b = block(ship, floor, step);
-    if (b.typeId !== honey) mismatch(b);
+    const guard = block(ship, backstop, step);
+    if (guard.typeId !== honey) mismatch(guard);
+    for (let i = 0; i < deckLength; i++) {
+        const b = block(ship, floor, step + i);
+        if (b.typeId !== honey) mismatch(b);
+    }
 }
 
 function verifyDock(ship) {
@@ -134,8 +154,8 @@ function save(ship, phase) {
 
 function aboard(ship, rider, step = 0) {
     if (!rider || rider.dimension.id !== ship.dimension.id) return false;
-    const p = position(ship, passenger, step);
     const { x, y, z } = rider.location;
+    const p = position(ship, passenger, step);
     return Math.abs(x - p.x - .5) <= .79 && Math.abs(z - p.z - .5) <= .79 && Math.abs(y - p.y) < .55;
 }
 
@@ -154,26 +174,27 @@ function park(ship, rider, message) {
 function advance(ship, rider) {
     switch (ship.phase) {
         case "push": {
-            verifyPiston(ship, 0, "Expanded");
+            // Check at tick five. Some redstone updates finish a tick later.
+            const rear = block(ship, piston);
+            if (ship.activated !== undefined && system.currentTick < ship.activated + 6 &&
+                (rear.getComponent("minecraft:piston")?.state !== "Expanded" || block(ship, floor, deckLength).typeId !== honey)) return;
+            const orientation = verifyPiston(ship, 0, "Expanded").permutation;
             verifyHoney(ship, 1);
             const source = block(ship, socket);
+            const head = block(ship, floor);
             if (source.typeId !== power) mismatch(source);
+            if (head.typeId !== "minecraft:piston_arm_collision") mismatch(head);
+
+            // The honey has arrived. Replace the extended piston at its head
+            // so the next native push can start one tick after the shell moves.
             source.setType(air);
-            save(ship, "retract");
-            ship.next = system.currentTick + 6;
-            return;
-        }
-        case "retract": {
-            verifyHoney(ship, 1);
-            const old = verifyPiston(ship, 0, "Retracted");
-            const next = block(ship, floor);
-            if (next.typeId !== air) mismatch(next);
-            // Copy the orientation only after the arm has vacated this cell.
-            next.setPermutation(old.permutation);
-            old.setType(air);
+            rear.setType(air);
+            if (head.typeId === "minecraft:piston_arm_collision") head.setType(air);
+            if (rear.typeId !== air) mismatch(rear);
+            if (head.typeId !== air) mismatch(head);
+            head.setPermutation(orientation);
             save(ship, "settle");
-            ship.next = system.currentTick + 1;
-            return;
+            // fall through
         }
         case "settle":
             // A reload can leave a partial shell at the old origin.
@@ -208,7 +229,8 @@ function advance(ship, rider) {
     });
     save(ship, "push");
     block(ship, socket).setType(power);
-    ship.next = system.currentTick + 6;
+    ship.activated = system.currentTick;
+    ship.next = ship.activated + 5;
 }
 
 function tick(ship, rider) {
@@ -240,7 +262,7 @@ function interact(ship, rider) {
         return;
     }
     if (!aboard(ship, rider, ship.phase === "idle" ? 0 : 1)) {
-        tell(rider, "Stand on the honey at the bow.");
+        tell(rider, "Stand on the front honey with the raised block behind you.");
         return;
     }
     ship.pilot = rider.id;
@@ -250,11 +272,15 @@ function interact(ship, rider) {
 }
 
 function useHelm(event) {
-    const b = event.block;
-    if (b.dimension.id !== "minecraft:overworld" || (b.typeId !== honey && b.typeId !== "minecraft:moving_block")) return;
+    let b = event.block;
+    if (b.dimension.id !== "minecraft:overworld") return;
+    if (b.typeId === snowLayer && b.y > -64) b = b.below();
+    if (!b || (b.typeId !== honey && b.typeId !== "minecraft:moving_block")) return;
     for (const ship of fleet.values()) {
-        for (const step of ship.phase === "idle" ? [0] : [0, 1]) {
-            const p = position(ship, floor, step);
+        const raised = b.y === ship.origin.y + backstop[1];
+        const end = (raised ? 1 : deckLength) + (ship.phase === "idle" ? 0 : 1);
+        for (let step = 0; step < end; step++) {
+            const p = position(ship, raised ? backstop : floor, step);
             if (p.x !== b.x || p.y !== b.y || p.z !== b.z) continue;
             event.cancel = true;
             if (event.isFirstEvent && system.currentTick >= (ship.acceptPressAt ?? 0)) {
@@ -292,7 +318,7 @@ system.afterEvents.scriptEventReceive.subscribe(event => {
         }
         save(ship, "idle");
         fleet.set(ship.key, ship);
-        tell(builder, "Fly " + floor[2] + " blocks forward and 16 up. Land on the honey at the bow. Use it empty-handed to cruise or park. You may slip off! Flight erases a 27 x 40 tunnel up to 5 blocks ahead!");
+        tell(builder, "Fly " + (floor[2] + 1) + " blocks forward and 16 up. Land on the front honey with the raised block behind you. Use the honey empty-handed to cruise or park. You may slip off! Flight erases a 27 x 40 tunnel up to 10 blocks ahead!");
     } catch (error) {
         tell(builder, "Registration failed. " + error.message);
     }

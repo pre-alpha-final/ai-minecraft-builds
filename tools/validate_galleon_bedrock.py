@@ -17,7 +17,7 @@ def run(args):
         server.wait("Server started.")
         for i, (yaw, dx, dz) in enumerate(headings):
             x, z = 8192+512*i, 8192
-            a, b = 40, distance + 40
+            a, b = 40, distance + 48
             sx, sz = 16*abs(dz), 16*abs(dx)
             server.send(f"tickingarea add {x-sx-a*dx} -60 {z-sz-a*dz} "
                         f"{x+sx+b*dx} -60 {z+sz+b*dz} gt{i} true")
@@ -57,8 +57,10 @@ def run(args):
                 "Stationary armor stand for placement. Appended galleon_audit.js "
                 "simulates pilot presence, helm events and two unavailable route probes per flight. "
                 "No rider retention, camera or natural chunk loading tested.",
-        tests="Missing nose prevents launch. Cross an obsidian wall, park after 3, resume. "
-              "Check bow and keel offsets, bare honey and piston placement, full shell, cleared wake and all four tunnel edges.",
+        tests="Missing nose and solid obstruction prevent launch. Place snow layers before launch, on resume and at every shell shift. Cross an obsidian wall, park after 3, resume. "
+              "Check bow and keel offsets, front footplate, raised rear honey, boarding position and piston placement, full shell, cleared wake, ten-block cut depth and all four tunnel edges.",
+        cruise="Measured between first and last rear pulses after resuming, excluding startup and parking.",
+        timing=[json.loads(line.split("BLIMP RATE ")[1]) for line in first if "BLIMP RATE " in line],
         columns=["forward x", "forward z", "blocks traveled"],
         stops=[json.loads(line.split("BLIMP PARK ")[1]) for line in first if "BLIMP PARK " in line],
         jam="Removing power early inhibited further movement, including on retry.",
