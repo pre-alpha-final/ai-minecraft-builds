@@ -24,7 +24,7 @@ Minecraft function files are plain-text lists of commands. An LLM can translate 
 
 Public build functions use `<number>_<name>`, with one unique positive number per build. The clearing utility is the explicit exception: `/function 0_clear_sides_forward_up`. Type `/function 1_` to narrow suggestions to the first build, or use any other number below. Internal `_` callbacks are scheduled automatically.
 
-Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26. Inferno Crossing uses 27 and The Mountain King uses 28. Fantasy Sky Galleon uses 29.
+Numbers follow creation order in Git history, including the original `functions/` directory; builds first recorded in the same commit are ordered alphabetically. Existing numbers stay fixed. The retained branch history assigns builds 1 through 17; Tidal Kingdom is build 18, A.D. 2044 is build 19, pink plush bird is build 20, the clearing utility uses 0 by request, and its former number 21 is retired. Glacier Run Alpine Park uses 22 and the Redstone Flying Ship uses 23. Lantern Skies uses 24. Phoenix Awakening uses 25. Steampunk Blimp uses 26. Inferno Crossing uses 27 and The Mountain King uses 28. Fantasy Sky Galleon uses 29. The scripted Mountain King uses 30.
 
 | Number | Command |
 | --- | --- |
@@ -57,6 +57,7 @@ Numbers follow creation order in Git history, including the original `functions/
 | 27 | `/function 27_inferno_crossing` |
 | 28 | `/function 28_mountain_king` |
 | 29 | `/function 29_fantasy_sky_galleon` |
+| 30 | `/function 30_mountain_king_scripted` |
 
 After updating an existing installation, rebuild and reimport the pack to get these numbered commands.
 
@@ -314,6 +315,29 @@ The standalone function places **4,984 blocks in 1,424 commands**. A single rear
 
 The [generator](tools/generate_galleon.py) checks clearance and all four headings. The [server test](tools/validate_galleon_bedrock.py) simulates pilot presence with chunks held loaded. The [results](docs/galleon/bedrock_runtime_check.json) cover the drive and ship. The server test does not measure rider grip, camera smoothness or natural chunk loading.
 
+## The Mountain King, scripted edition
+
+![Projection of the four guardians and the seated king from the overlook](docs/mountain_king_scripted/hall.png)
+
+Build 30 keeps the mountain and carved gateway from build 28. Both sentinels stand on stepped stone bases that extend one block into the ground. A higher overlook faces a new hall. A narrow bridge descends over three tiers of galleries between the axe and hammer bearers. The king and sun light up on the last chord. These previews use generated voxels and approximate lighting.
+
+1. **Back up first or use a disposable Classic Flat Overworld.** Import and activate `packs/30_mountain_king_scripted.mcpack` **1.0.67**, enable cheats and reopen the world. Keep the pack active for the show. No resource pack is needed.
+2. Stand on level ground with feet Y **-60 through 84**, facing a cardinal direction with a horizontal view. The build starts 24 blocks ahead. Clear **384 wide × 320 deep × 240 high**, from `^-192 ^-4 ^24` through `^191 ^235 ^343`. The loader replaces terrain, including air.
+3. Leave **nine ticking-area slots free** and run `/function 30_mountain_king_scripted` once. Wait for the ready message before climbing the stairs. Go around either end of the stone screen. The lever is at `^0 ^60 ^121` from the snapped start.
+4. Keep **four slots free** during the show. Try 16 or more chunks of render distance, make sure note blocks are audible and remove Night Vision. Flip the lever once and stay next to it, looking across the bridge. The edge drops into the chasm.
+
+Upgrading from 1.0.66 leaves blocks already placed in your world unchanged. For the new statue foundations, use the updated function on a clear site.
+
+The music and lighting share a game clock. The closing chord lands at **2:12.6** at normal speed. A slow world can stretch the performance. If the world closes during playback, the script finishes lighting that mountain silently when the world reopens. The lights stay on and the lever cannot restart the show.
+
+[Gate and statue foundations](docs/mountain_king_scripted/gate.png) · [Score](tools/king_score.py) · [Metrics](docs/mountain_king_scripted/metrics.json)
+
+The installer places 6,262,968 non-air blocks in 30 structures using 49 public and 264 callback commands. It checks 60 samples before releasing the plot, including one inside each statue foundation. The controller schedules 1,622 sounds and 2,103 lighting positions. The arrangement follows the [1888 Peters orchestral score](https://www.imslp.eu/files/imglnks/euimg/6/63/IMSLP893887-PMLP2533-grieg_peer_gynt_suite_no.1.pdf#page=26) and the [1918 piano edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888). Bars 74–88 include three pairs of strikes, two replies, a crescendo and a drum roll.
+
+The [headless server checks](docs/mountain_king_scripted/bedrock_runtime_check.json) used an armor stand as the builder at feet Y -60 on Bedrock Dedicated Server 1.26.70.3. All four headings passed all 60 placement checks. In the full south-facing run, all 599 lights reserved for the finale switched on together. The [test harness](tools/validate_king_bedrock.py) simulates an interruption on the other headings. In a separate restart test on 1.0.66, the server stopped at tick 120 with 30 lights on. Reopening the same world brought the count to 2,103 and released the four show areas.
+
+Run `python tools/generate_scripted_king.py --check --verify-bedrock` to validate the assets and catalogs. Omit `--check` to regenerate. Run `python tools/king_preview.py` with NumPy, SciPy, Pillow and Numba for the views. After packaging, `python tools/king_audio.py --bar 69 --render ending.mp3` uses ffmpeg to synthesize a timing preview from the packed notes. `node tools/test_king.mjs` checks the controller with simulated listeners, two installations, slot exhaustion and reloads. Client sound, brightness and viewing distance still need an in-game check.
+
 ## Placement and compatibility details
 
 - The pack requires Bedrock 1.21.50 or newer. Its structure loaders use delayed scheduling, introduced in the [1.21.50 release](https://feedback.minecraft.net/hc/en-us/articles/32344904160397-Minecraft-Bedrock-Edition-1-21-50-The-Garden-Awakens).
@@ -333,8 +357,8 @@ build_ai_minecraft_pack.bat
 
 The script uses Windows PowerShell to create:
 
-- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility, Phoenix Awakening, Steampunk Blimp and Fantasy Sky Galleon each include their own scripts and Script API module. Other individual packs remain data-only.
-- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports all four controllers.
+- `packs/<public_function_name>.mcpack`: one pack per build, such as `packs/2_theme_park_ferris_wheel.mcpack`. Import the pack for the build you want. Each contains its public function and any required internal callbacks and structure assets. The clearing utility, Phoenix Awakening, Steampunk Blimp, Fantasy Sky Galleon and the scripted Mountain King each include their own scripts and Script API module. Other individual packs remain data-only.
+- `ai-minecraft-builds.mcpack` at the repository root: the complete collection, kept for debugging. Its script entry imports all five controllers.
 
 Individual packs have distinct, stable pack identities so they can be imported separately. Their versions and minimum Minecraft version come from `src/manifest.json`. Function commands remain the same as in the catalog above.
 

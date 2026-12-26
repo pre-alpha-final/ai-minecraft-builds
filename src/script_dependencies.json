@@ -18,5 +18,10 @@
     "entry": "scripts/galleon.js",
     "files": ["scripts/galleon.js", "scripts/galleon_parts.js"],
     "functions": []
+  },
+  "ai_minecraft_builds:king": {
+    "entry": "scripts/king.js",
+    "files": ["scripts/king.js", "scripts/king_show.js"],
+    "functions": []
   }
 }

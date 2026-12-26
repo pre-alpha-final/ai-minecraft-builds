@@ -1,0 +1,159 @@
+{
+  "engine": "1.26.70.3",
+  "pack_version": [
+    1,
+    0,
+    67
+  ],
+  "production_sha256": {
+    "functions/_mountain_king_scripted_remove_tickingarea.mcfunction": "a15998a68254ce46940567c408487a15e2df7668414de49853fbec6067ed5019",
+    "functions/_mountain_king_scripted_tickingarea_loaded.mcfunction": "77436dfcc94f347d35ed99883eda1033b3e37f91fa5171b80880eb4f7e0e0c55",
+    "functions/30_mountain_king_scripted.mcfunction": "5d6a250772d6ed96bfcbf8e37bf016c9f225a9d95a9cebf2d4527e5d7983e0b3",
+    "manifest.json": "1d6ef305cf128cce4d4ae5ea8d9822e894c9a48bbf1abae32a8f0ab474a9515f",
+    "scripts/king.js": "c4a0c5ae7e5b9cd412e5386ac0b4145dac2ecbf55905a30c6f8e9bd093da1265",
+    "scripts/king_show.js": "2221192703617179e806cb1a2d6a67ccec6e671c13c443f571391c5ddd95c1c6",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x1_z1.mcstructure": "20f3089f165718fd2a45db3f49bc6d075b6f40738ac8bc812ec70f4e4fc014e3",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x1_z2.mcstructure": "8084b06f037e353fa17fdee7bfb222dd07c592cb3022c373675722daf071934d",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x1_z3.mcstructure": "f16e8fb8ad57d6641dc6f111ade5449a46a3d90cf86d78f761323f1e92991d9d",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x1_z4.mcstructure": "fa54de14238d29dbc6a3206107a2302822f27831124c690e9836e3659e603849",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x1_z5.mcstructure": "ce4f520499d6dfbda4a1284ef222292a3f4d90c0198407fbe2e430ad765f0e24",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x2_z1.mcstructure": "c20941f80cd379d5bb312c88b412f6bcf85bfadfb797c55e7e06d3fbda3f74fa",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x2_z2.mcstructure": "09e1221ab8ecbf92cf634c29c156f6ef7c3474cc31438d0d66bd0f4352f5ea6f",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x2_z3.mcstructure": "ec8bd6fb79bb83c445c85087011f1c2414adc1aad940f89446cbf130a112b5b7",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x2_z4.mcstructure": "7e68c0a724a54ceb3ca8d2e1bb90b99fb9c12d37761c6a9b0e52470f4697e509",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x2_z5.mcstructure": "15c540923cee6af76fd8d7ec8d4660e296b04b8e10c8b1dd89d58cb21259d891",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x3_z1.mcstructure": "bc3bcdeabeb75f380b66d8ae02fc35b5d1d34c928140a7b80a366d45320a5b6b",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x3_z2.mcstructure": "dd23109ce7158a2274ca161187381d73cf34e7fc83cb1c1437266e8c47813c5b",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x3_z3.mcstructure": "3822d3edf37e62905106fb696e2702fe77286dac1bbd058fb08ade7fa1548670",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x3_z4.mcstructure": "86e4c141890d2f30abc15e6af539f3a6cff52bab8f6bff8bdfcbe68f33ace3ff",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x3_z5.mcstructure": "8e8c7301733b80f3c0364d39663ca39d0ba8d220b59256fdc978c7cd3f32b5be",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x4_z1.mcstructure": "0707ce68280267f0b3a98a79aa17b9874bf3d35579122b729dc2dfba0963cd07",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x4_z2.mcstructure": "dd0fc006439c5ff852bdfeac496d11473cff7dd4b8940acff1e4f9fab5e73fb7",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x4_z3.mcstructure": "c1fbbd158fcaff8c6d9b59976c95f7e58dd0029756fb3769267a77c816ed5d61",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x4_z4.mcstructure": "0b7bc7ddbccc1d6ccc05ff8557b7e5bd00d92ed27fc5791172bb12b75613caad",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x4_z5.mcstructure": "cb75b8b15c66754569d28ba22175f3d4b9a33fff71ec9069d06fba8baf02b67c",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x5_z1.mcstructure": "2b9d367b244e5c383b7ad40be2dcece98814d993e3d8b73ba492326df869e394",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x5_z2.mcstructure": "b7596504c22163016d2c29b820075b0e06338d457b6075006aa5d8d704a46675",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x5_z3.mcstructure": "fcd49d040994ce605854c0a2db52898c3354e93dac705e500442a68c6ee0689d",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x5_z4.mcstructure": "f0ec77efff062f5f32465352112bdba69c0361cb10e0c9f6c65dcc2ad9657664",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x5_z5.mcstructure": "081bfbfe74e0bc95bddd94ab98b244ac6c58608a457a375695648a90b669bf13",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x6_z1.mcstructure": "3e361ade6f60ab9240a6da31503e08cbc4e59ac6a62c7412d97d02432ab4646e",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x6_z2.mcstructure": "a0c50768936e1267c5e0c4c6308f0f2c084cd6b5bab811c583de3a2e540a25c8",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x6_z3.mcstructure": "471e3726a8982ad67afd1b9c58b4df622b156edb4d4b3ee14402164e0de7d7bc",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x6_z4.mcstructure": "cfe5acc39e12fcc5129737e5c74f0634cbf5e2b8f8fa991796bda78dd340cdf5",
+    "structures/ai_minecraft_builds/mountain_king_scripted_x6_z5.mcstructure": "3b59c9963d689f06a4f285b9710894558d0c140caa1040f7a0b9597e399a7e58"
+  },
+  "harness": "Two disposable Classic Flat worlds, tick distance 4, server view 12. Duplicate public entry accepts an armor stand. Production callbacks, timing and assets. Test script toggles the lever and counts actual changed blocks. Full show south. Other headings simulate a reload after tick one by reconstructing the site from its saved property. Test origin and viewer loaded externally. No client audio or player.",
+  "stale_recovery": true,
+  "aborts": "Early watchdog with insufficient slots, missing marker and wrong generation.",
+  "installations": [
+    {
+      "yaw": 0,
+      "feet_y": -60,
+      "samples": 60,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "frame": 1,
+          "lit": 0,
+          "king": 0
+        },
+        {
+          "frame": 850,
+          "lit": 419,
+          "king": 0
+        },
+        {
+          "frame": 2000,
+          "lit": 1016,
+          "king": 0
+        },
+        {
+          "frame": 2652,
+          "lit": 1504,
+          "king": 0
+        },
+        {
+          "frame": 2653,
+          "lit": 2103,
+          "king": 599
+        },
+        {
+          "frame": 2680,
+          "lit": 2103,
+          "king": 599
+        }
+      ]
+    },
+    {
+      "yaw": 90,
+      "feet_y": -60,
+      "samples": 60,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "frame": 1,
+          "lit": 0,
+          "king": 0
+        },
+        {
+          "frame": 2680,
+          "lit": 2103,
+          "king": 599
+        }
+      ]
+    },
+    {
+      "yaw": 180,
+      "feet_y": -60,
+      "samples": 60,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "frame": 1,
+          "lit": 0,
+          "king": 0
+        },
+        {
+          "frame": 2680,
+          "lit": 2103,
+          "king": 599
+        }
+      ]
+    },
+    {
+      "yaw": -90,
+      "feet_y": -60,
+      "samples": 60,
+      "busy_reentry": true,
+      "driver_moved_and_turned": true,
+      "areas_removed": true,
+      "marker_removed_with_origin_loaded": true,
+      "inactive": true,
+      "observations": [
+        {
+          "frame": 1,
+          "lit": 0,
+          "king": 0
+        },
+        {
+          "frame": 2680,
+          "lit": 2103,
+          "king": 599
+        }
+      ]
+    }
+  ]
+}

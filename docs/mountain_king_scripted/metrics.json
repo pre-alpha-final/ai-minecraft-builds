@@ -1,0 +1,1206 @@
+{
+  "bounds": [
+    [
+      -192,
+      -4,
+      24
+    ],
+    [
+      191,
+      235,
+      343
+    ]
+  ],
+  "dimensions": [
+    384,
+    240,
+    320
+  ],
+  "relative_y": [
+    -4,
+    235
+  ],
+  "feet_y": [
+    -60,
+    84
+  ],
+  "lever": [
+    0,
+    60,
+    121
+  ],
+  "bars": 88,
+  "notes": 1622,
+  "music_ticks": 696,
+  "final_attack_tick": 2652,
+  "final_seconds": 132.6,
+  "light_positions": 2103,
+  "lighting_ticks": 276,
+  "final_lights": 599,
+  "show_slots": 4,
+  "sounds": [
+    "note.bass",
+    "note.guitar",
+    "note.harp",
+    "note.flute",
+    "note.pling",
+    "note.bd",
+    "note.hat"
+  ],
+  "lights": {
+    "shroomlight": 580,
+    "sea_lantern": 272,
+    "light_block_15": 1251
+  },
+  "non_air_blocks": 6262968,
+  "materials": {
+    "minecraft:andesite": 520189,
+    "minecraft:blackstone": 828396,
+    "minecraft:blue_terracotta": 47208,
+    "minecraft:cobblestone": 24260,
+    "minecraft:dark_oak_planks": 9750,
+    "minecraft:dark_prismarine": 7073,
+    "minecraft:deepslate_bricks": 488999,
+    "minecraft:deepslate_tiles": 684028,
+    "minecraft:diamond_block": 3322,
+    "minecraft:gold_block": 74790,
+    "minecraft:grass_block": 72626,
+    "minecraft:iron_block": 598,
+    "minecraft:lapis_block": 145,
+    "minecraft:lever": 1,
+    "minecraft:polished_andesite": 106421,
+    "minecraft:polished_blackstone": 190146,
+    "minecraft:polished_blackstone_bricks": 691015,
+    "minecraft:red_nether_brick": 13893,
+    "minecraft:redstone_lamp": 852,
+    "minecraft:shroomlight": 364,
+    "minecraft:smooth_quartz": 1075,
+    "minecraft:smooth_stone": 7961,
+    "minecraft:snow": 116242,
+    "minecraft:spruce_leaves": 22216,
+    "minecraft:spruce_log": 1879,
+    "minecraft:stone": 2264581,
+    "minecraft:torch": 2,
+    "minecraft:waxed_cut_copper": 84936
+  },
+  "minimum_boxes": 57872,
+  "structures": [
+    {
+      "name": "mountain_king_scripted_x1_z1",
+      "low": [
+        -192,
+        -4,
+        24
+      ],
+      "high": [
+        -129,
+        128,
+        87
+      ],
+      "size": [
+        64,
+        133,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -160,
+            82,
+            78
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -129,
+            128,
+            87
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 34132
+    },
+    {
+      "name": "mountain_king_scripted_x1_z2",
+      "low": [
+        -192,
+        -4,
+        88
+      ],
+      "high": [
+        -129,
+        165,
+        151
+      ],
+      "size": [
+        64,
+        170,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -160,
+            96,
+            130
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -129,
+            165,
+            141
+          ],
+          "block": "minecraft:andesite"
+        }
+      ],
+      "non_air": 35563
+    },
+    {
+      "name": "mountain_king_scripted_x1_z3",
+      "low": [
+        -192,
+        -4,
+        152
+      ],
+      "high": [
+        -129,
+        157,
+        215
+      ],
+      "size": [
+        64,
+        162,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -160,
+            80,
+            173
+          ],
+          "block": "minecraft:cobblestone"
+        },
+        {
+          "position": [
+            -129,
+            157,
+            152
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 34084
+    },
+    {
+      "name": "mountain_king_scripted_x1_z4",
+      "low": [
+        -192,
+        -4,
+        216
+      ],
+      "high": [
+        -129,
+        134,
+        279
+      ],
+      "size": [
+        64,
+        139,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -160,
+            81,
+            222
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -129,
+            134,
+            249
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 32888
+    },
+    {
+      "name": "mountain_king_scripted_x1_z5",
+      "low": [
+        -192,
+        -4,
+        280
+      ],
+      "high": [
+        -129,
+        104,
+        343
+      ],
+      "size": [
+        64,
+        109,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -160,
+            69,
+            294
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -129,
+            104,
+            280
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 33474
+    },
+    {
+      "name": "mountain_king_scripted_x2_z1",
+      "low": [
+        -128,
+        -4,
+        24
+      ],
+      "high": [
+        -65,
+        164,
+        87
+      ],
+      "size": [
+        64,
+        169,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -86,
+            42,
+            84
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -75,
+            164,
+            87
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 210247
+    },
+    {
+      "name": "mountain_king_scripted_x2_z2",
+      "low": [
+        -128,
+        -4,
+        88
+      ],
+      "high": [
+        -65,
+        221,
+        151
+      ],
+      "size": [
+        64,
+        226,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -91,
+            133,
+            136
+          ],
+          "block": "minecraft:deepslate_tiles"
+        },
+        {
+          "position": [
+            -76,
+            221,
+            139
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 368213
+    },
+    {
+      "name": "mountain_king_scripted_x2_z3",
+      "low": [
+        -128,
+        -4,
+        152
+      ],
+      "high": [
+        -65,
+        209,
+        215
+      ],
+      "size": [
+        64,
+        214,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -90,
+            158,
+            191
+          ],
+          "block": "minecraft:deepslate_bricks"
+        },
+        {
+          "position": [
+            -75,
+            209,
+            152
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 332693
+    },
+    {
+      "name": "mountain_king_scripted_x2_z4",
+      "low": [
+        -128,
+        -4,
+        216
+      ],
+      "high": [
+        -65,
+        221,
+        279
+      ],
+      "size": [
+        64,
+        226,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -88,
+            151,
+            230
+          ],
+          "block": "minecraft:deepslate_tiles"
+        },
+        {
+          "position": [
+            -66,
+            221,
+            255
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 349576
+    },
+    {
+      "name": "mountain_king_scripted_x2_z5",
+      "low": [
+        -128,
+        -4,
+        280
+      ],
+      "high": [
+        -65,
+        190,
+        343
+      ],
+      "size": [
+        64,
+        195,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -88,
+            7,
+            280
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            -66,
+            190,
+            280
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 105964
+    },
+    {
+      "name": "mountain_king_scripted_x3_z1",
+      "low": [
+        -64,
+        -4,
+        24
+      ],
+      "high": [
+        -1,
+        160,
+        87
+      ],
+      "size": [
+        64,
+        165,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -36,
+            10,
+            40
+          ],
+          "block": "minecraft:deepslate_bricks"
+        },
+        {
+          "position": [
+            -21,
+            160,
+            87
+          ],
+          "block": "minecraft:andesite"
+        }
+      ],
+      "non_air": 284438
+    },
+    {
+      "name": "mountain_king_scripted_x3_z2",
+      "low": [
+        -64,
+        -4,
+        88
+      ],
+      "high": [
+        -1,
+        222,
+        151
+      ],
+      "size": [
+        64,
+        227,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -32,
+            153,
+            93
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -3,
+            222,
+            141
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 342647
+    },
+    {
+      "name": "mountain_king_scripted_x3_z3",
+      "low": [
+        -64,
+        -4,
+        152
+      ],
+      "high": [
+        -1,
+        235,
+        215
+      ],
+      "size": [
+        64,
+        240,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -39,
+            183,
+            165
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -11,
+            235,
+            192
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 303091
+    },
+    {
+      "name": "mountain_king_scripted_x3_z4",
+      "low": [
+        -64,
+        -4,
+        216
+      ],
+      "high": [
+        -1,
+        227,
+        279
+      ],
+      "size": [
+        64,
+        232,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -31,
+            45,
+            225
+          ],
+          "block": "minecraft:polished_andesite"
+        },
+        {
+          "position": [
+            -39,
+            227,
+            253
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 497027
+    },
+    {
+      "name": "mountain_king_scripted_x3_z5",
+      "low": [
+        -64,
+        -4,
+        280
+      ],
+      "high": [
+        -1,
+        196,
+        343
+      ],
+      "size": [
+        64,
+        201,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            -33,
+            1,
+            283
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            -53,
+            196,
+            280
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 139816
+    },
+    {
+      "name": "mountain_king_scripted_x4_z1",
+      "low": [
+        0,
+        -4,
+        24
+      ],
+      "high": [
+        63,
+        170,
+        87
+      ],
+      "size": [
+        64,
+        175,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            36,
+            10,
+            40
+          ],
+          "block": "minecraft:deepslate_bricks"
+        },
+        {
+          "position": [
+            42,
+            170,
+            87
+          ],
+          "block": "minecraft:andesite"
+        }
+      ],
+      "non_air": 279259
+    },
+    {
+      "name": "mountain_king_scripted_x4_z2",
+      "low": [
+        0,
+        -4,
+        88
+      ],
+      "high": [
+        63,
+        235,
+        151
+      ],
+      "size": [
+        64,
+        240,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            30,
+            207,
+            133
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            6,
+            235,
+            151
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 398996
+    },
+    {
+      "name": "mountain_king_scripted_x4_z3",
+      "low": [
+        0,
+        -4,
+        152
+      ],
+      "high": [
+        63,
+        235,
+        215
+      ],
+      "size": [
+        64,
+        240,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            37,
+            190,
+            172
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            0,
+            235,
+            174
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 366464
+    },
+    {
+      "name": "mountain_king_scripted_x4_z4",
+      "low": [
+        0,
+        -4,
+        216
+      ],
+      "high": [
+        63,
+        220,
+        279
+      ],
+      "size": [
+        64,
+        225,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            27,
+            164,
+            262
+          ],
+          "block": "minecraft:deepslate_bricks"
+        },
+        {
+          "position": [
+            18,
+            220,
+            216
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 430541
+    },
+    {
+      "name": "mountain_king_scripted_x4_z5",
+      "low": [
+        0,
+        -4,
+        280
+      ],
+      "high": [
+        63,
+        182,
+        343
+      ],
+      "size": [
+        64,
+        187,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            31,
+            84,
+            289
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            28,
+            182,
+            281
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 134467
+    },
+    {
+      "name": "mountain_king_scripted_x5_z1",
+      "low": [
+        64,
+        -4,
+        24
+      ],
+      "high": [
+        127,
+        148,
+        87
+      ],
+      "size": [
+        64,
+        153,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            85,
+            15,
+            70
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            64,
+            148,
+            87
+          ],
+          "block": "minecraft:andesite"
+        }
+      ],
+      "non_air": 194172
+    },
+    {
+      "name": "mountain_king_scripted_x5_z2",
+      "low": [
+        64,
+        -4,
+        88
+      ],
+      "high": [
+        127,
+        203,
+        151
+      ],
+      "size": [
+        64,
+        208,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            91,
+            150,
+            104
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            67,
+            203,
+            150
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 336014
+    },
+    {
+      "name": "mountain_king_scripted_x5_z3",
+      "low": [
+        64,
+        -4,
+        152
+      ],
+      "high": [
+        127,
+        224,
+        215
+      ],
+      "size": [
+        64,
+        229,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            89,
+            5,
+            181
+          ],
+          "block": "minecraft:polished_blackstone_bricks"
+        },
+        {
+          "position": [
+            64,
+            224,
+            200
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 361931
+    },
+    {
+      "name": "mountain_king_scripted_x5_z4",
+      "low": [
+        64,
+        -4,
+        216
+      ],
+      "high": [
+        127,
+        220,
+        279
+      ],
+      "size": [
+        64,
+        225,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            89,
+            49,
+            279
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "position": [
+            87,
+            220,
+            224
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 377339
+    },
+    {
+      "name": "mountain_king_scripted_x5_z5",
+      "low": [
+        64,
+        -4,
+        280
+      ],
+      "high": [
+        127,
+        167,
+        343
+      ],
+      "size": [
+        64,
+        172,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            90,
+            26,
+            284
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            64,
+            167,
+            280
+          ],
+          "block": "minecraft:blackstone"
+        }
+      ],
+      "non_air": 104603
+    },
+    {
+      "name": "mountain_king_scripted_x6_z1",
+      "low": [
+        128,
+        -4,
+        24
+      ],
+      "high": [
+        191,
+        110,
+        87
+      ],
+      "size": [
+        64,
+        115,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            156,
+            27,
+            34
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            128,
+            110,
+            87
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 35056
+    },
+    {
+      "name": "mountain_king_scripted_x6_z2",
+      "low": [
+        128,
+        -4,
+        88
+      ],
+      "high": [
+        191,
+        133,
+        151
+      ],
+      "size": [
+        64,
+        138,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            153,
+            73,
+            134
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            128,
+            133,
+            140
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 33863
+    },
+    {
+      "name": "mountain_king_scripted_x6_z3",
+      "low": [
+        128,
+        -4,
+        152
+      ],
+      "high": [
+        191,
+        160,
+        215
+      ],
+      "size": [
+        64,
+        165,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            159,
+            95,
+            189
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            128,
+            160,
+            194
+          ],
+          "block": "minecraft:andesite"
+        }
+      ],
+      "non_air": 35441
+    },
+    {
+      "name": "mountain_king_scripted_x6_z4",
+      "low": [
+        128,
+        -4,
+        216
+      ],
+      "high": [
+        191,
+        173,
+        279
+      ],
+      "size": [
+        64,
+        178,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            159,
+            67,
+            263
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            132,
+            173,
+            229
+          ],
+          "block": "minecraft:snow"
+        }
+      ],
+      "non_air": 35209
+    },
+    {
+      "name": "mountain_king_scripted_x6_z5",
+      "low": [
+        128,
+        -4,
+        280
+      ],
+      "high": [
+        191,
+        133,
+        343
+      ],
+      "size": [
+        64,
+        138,
+        64
+      ],
+      "samples": [
+        {
+          "position": [
+            159,
+            91,
+            296
+          ],
+          "block": "minecraft:stone"
+        },
+        {
+          "position": [
+            128,
+            133,
+            285
+          ],
+          "block": "minecraft:stone"
+        }
+      ],
+      "non_air": 35760
+    }
+  ],
+  "public_commands": 49,
+  "callback_commands": 264,
+  "placement_samples": 60,
+  "ticking_area_slots": 9,
+  "plot_area_max_chunks": 77,
+  "settle_ticks": 400,
+  "preload_timeout_ticks": 3600
+}
